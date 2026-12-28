@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lil Wimp's Christmas Wrestling Wonderland – POGGERS!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700;800&display=swap');
+    :root {
+      --blue:#3498db; --red:#c0392b; --gold:#f1c40f; --green:#27ae60;
+      --dark:#1a1a2e; --purple:#9b59b6; --barnaby:#c0392b; --wimp:#7f8c8d;
+      --christmas:#c0392b; --snow:#ecf0f1;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Nunito',sans-serif;
+      background:linear-gradient(180deg,#0c1445 0%,#1a237e 30%,#283593 60%,#5c6bc0 100%);
+      min-height:100vh;color:#fff;overflow-x:hidden;
+    }
+    /* Christmas floating decorations */
+    body::before {
+      content: "🎄 🎁 ❄️ 🎅 🦌 ⛄ 🎄 🎁 ❄️";
+      position: fixed; top: 10%; left: 0; width: 100%; 
+      font-size: 1.5rem; animation: floatSnow 25s linear infinite;
+      opacity: 0.3; pointer-events: none; z-index: 1;
+    }
+    @keyframes floatSnow {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Extra Christmas graphics: falling snow */
+    body::after {
+      content: "";
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: snowfall 15s linear infinite;
+      opacity: 0.4; pointer-events: none; z-index: 0;
+    }
+    @keyframes snowfall {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 200px; }
+    }
+    nav button {
+      box-shadow: 0 3px 0 #c9a227, 0 0 8px rgba(241,196,15,0.4);
+    }
+    .practice-card:hover {
+      box-shadow: 0 6px 0 rgba(0,0,0,.1), 0 0 15px rgba(192,57,43,0.5);
+    }
+    header h1 { text-shadow: 0 0 10px #f1c40f, 3px 3px 0 #000; }
+
+    header{
+      background:linear-gradient(135deg,#c0392b,#27ae60);color:white;
+      padding:.75rem 1rem;text-align:center;box-shadow:0 5px 18px rgba(0,0,0,.3);z-index:20;position:relative;
+    }
+    h1{font-family:'Fredoka',sans-serif;font-size:clamp(1.2rem,4.2vw,1.9rem);text-shadow:3px 3px 0 #000}
+    .subtitle{font-size:.88rem;opacity:.95;margin-top:2px}
+
+    .top-bar{
+      display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:6px;
+      background:linear-gradient(90deg,#1a237e,#c0392b);color:white;
+      padding:.38rem .65rem;font-family:'Fredoka',sans-serif;font-size:.88rem;
+      position:sticky;top:0;z-index:100;box-shadow:0 3px 10px rgba(0,0,0,.2);
+    }
+    .pog{color:#f5b7f5;font-weight:800}
+
+    nav{
+      display:flex;justify-content:center;gap:.28rem;flex-wrap:wrap;padding:.45rem;
+      background:rgba(255,255,255,.94);position:sticky;top:32px;z-index:90;
+      box-shadow:0 3px 10px rgba(0,0,0,.1);
+    }
+    nav button{
+      font-family:'Fredoka',sans-serif;font-size:.78rem;font-weight:600;padding:.35rem .72rem;
+      border:none;border-radius:40px;background:linear-gradient(180deg,#ffe08a,var(--gold));
+      color:var(--dark);cursor:pointer;box-shadow:0 3px 0 #c9a227;transition:all .15s;
+    }
+    nav button:hover,nav button.active{transform:translateY(-2px);box-shadow:0 5px 0 #c9a227;background:#fff3b0}
+    nav button.purple{background:linear-gradient(180deg,#d2b4de,#9b59b6);color:white;box-shadow:0 3px 0 #6c3483}
+    nav button.purple:hover,nav button.purple.active{background:#e8daef;box-shadow:0 5px 0 #6c3483}
+
+    .section{display:none;max-width:900px;margin:0 auto;padding:.95rem .85rem 2.5rem;animation:fade .3s ease}
+    .section.active{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+    .ring{
+      position:relative;width:100%;max-width:380px;height:260px;margin:0 auto .8rem;
+      background:linear-gradient(180deg,#1a3a2a,#0d2818);border-radius:14px;
+      box-shadow:0 12px 30px rgba(0,0,0,.45), 0 0 20px rgba(192,57,43,.2);
+      overflow:hidden;border:3px solid #c0392b;
+    }
+    .ring::before {
+      content: "❄️ 🎄 ❄️";
+      position:absolute;top:4px;left:0;width:100%;text-align:center;font-size:.7rem;
+      opacity:.6;pointer-events:none;z-index:1;animation:floatSnow 8s linear infinite;
+    }
+    .ring.shake{animation:ringShake .4s ease}
+    .ring.evil{box-shadow:0 0 30px rgba(192,57,43,.6),0 10px 25px rgba(0,0,0,.4)}
+    @keyframes ringShake{
+      0%,100%{transform:translateX(0)}20%{transform:translateX(-8px) rotate(-1deg)}
+      40%{transform:translateX(8px) rotate(1deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}
+    }
+    .mat{position:absolute;top:18px;left:18px;right:18px;bottom:26px;background:linear-gradient(135deg,#ecf0f1,#d5dbdb);border:4px solid #c0392b;border-radius:6px;
+      background-image:radial-gradient(circle at 30% 30%, rgba(192,57,43,.15) 0%, transparent 50%), radial-gradient(circle at 70% 70%, rgba(39,174,96,.15) 0%, transparent 50%);}
+    .rope{position:absolute;left:22px;right:22px;height:5px;background:linear-gradient(90deg,#c0392b,#f1c40f,#c0392b);border-radius:3px;box-shadow:0 1px 2px #7b241c, 0 0 4px rgba(241,196,15,.5)}
+    .r1{top:36px}.r2{top:56px}.r3{top:76px}
+    .corner{position:absolute;width:12px;height:12px;background:#111;border-radius:2px}
+    .c1{top:14px;left:14px}.c2{top:14px;right:14px}.c3{bottom:22px;left:14px}.c4{bottom:22px;right:14px}
+
+    .fighter{
+      position:absolute;bottom:40px;width:78px;height:105px;image-rendering:pixelated;
+      transition:left .28s ease,right .28s ease,transform .12s;
+      filter:drop-shadow(0 4px 4px rgba(0,0,0,.4));
+    }
+    .fighter.player{left:48px}
+    .fighter.enemy{right:48px;transform:scaleX(-1)}
+    .fighter.attack-p{left:125px}
+    .fighter.attack-e{right:125px;transform:scaleX(-1)}
+    .fighter.hit{animation:hitFlash .4s ease}
+    @keyframes hitFlash{0%,100%{filter:brightness(1) drop-shadow(0 4px 4px rgba(0,0,0,.4))}25%{filter:brightness(2.2) drop-shadow(0 0 12px #f1c40f)}50%{filter:brightness(.6)}75%{filter:brightness(1.5)}}
+    .dmg-pop{position:absolute;font-family:'Fredoka';font-weight:800;font-size:1.1rem;color:#e74c3c;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:10;animation:dmgFloat .8s ease forwards}
+    @keyframes dmgFloat{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-40px) scale(1.3)}}
+    .snow-burst{position:absolute;font-size:1.2rem;pointer-events:none;z-index:9;animation:burst .6s ease forwards}
+    @keyframes burst{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(2.5) translateY(-20px)}}
+    .fighter svg{width:100%;height:100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+
+    .impact{position:absolute;font-size:2rem;pointer-events:none;z-index:20;animation:impactPop .5s ease forwards}
+    @keyframes impactPop{0%{opacity:1;transform:scale(.3)}40%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(1.8) translateY(-20px)}}
+
+    .char-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:.6rem;max-width:520px;margin:.65rem auto}
+    .char-card{
+      background:white;border-radius:12px;padding:.6rem .4rem;text-align:center;cursor:pointer;
+      box-shadow:0 4px 0 rgba(0,0,0,.08);border:3px solid transparent;transition:all .2s;position:relative;
+    }
+    .char-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+    .char-card.selected{border-color:var(--green);background:#e8f8f5}
+    .char-card.locked{opacity:.55;cursor:not-allowed;filter:grayscale(.7)}
+    .char-card .pix{width:58px;height:78px;margin:0 auto .2rem}
+    .char-card h4{font-family:'Fredoka';font-size:.82rem;color:var(--blue)}
+    .char-card .lock{font-size:.7rem;color:#922b21;font-weight:700}
+
+    .stats-panel{
+      background:white;border-radius:12px;padding:.8rem;margin:0 auto .75rem;max-width:400px;
+      box-shadow:0 5px 0 rgba(0,0,0,.07);border:3px solid var(--gold);
+    }
+    .stats-panel h3{font-family:'Fredoka';text-align:center;color:var(--blue);margin-bottom:.4rem;font-size:1rem}
+    .stat-row{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:.84rem}
+    .stat-label{width:70px;font-weight:700}
+    .stat-bar{flex:1;height:11px;background:#e0e0e0;border-radius:8px;overflow:hidden}
+    .stat-fill{height:100%;border-radius:8px;transition:width .35s}
+    .str{background:#e74c3c}.spd{background:#3498db}.tec{background:#9b59b6}
+    .sta{background:#27ae60}.cha{background:#f1c40f}
+    .stat-val{width:24px;text-align:right;font-weight:800}
+
+    .look-badge{
+      display:inline-block;background:var(--purple);color:white;font-size:.72rem;font-weight:800;
+      padding:3px 9px;border-radius:12px;margin:.25rem auto;font-family:'Fredoka';
+    }
+    .look-badge.wimp{background:var(--wimp)}
+    .look-badge.pro{background:#27ae60}
+    .look-badge.champ{background:linear-gradient(90deg,#f1c40f,#e67e22)}
+
+    .btn{
+      font-family:'Fredoka',sans-serif;font-weight:700;border:none;border-radius:40px;
+      cursor:pointer;transition:all .15s;padding:.48rem 1.1rem;font-size:.92rem;
+    }
+    .btn-red{background:linear-gradient(180deg,#ff6b6b,#e63946);color:white;box-shadow:0 4px 0 #a02832}
+    .btn-red:hover{transform:translateY(-2px);box-shadow:0 6px 0 #a02832}
+    .btn-purple{background:linear-gradient(180deg,#d2b4de,#9b59b6);color:white;box-shadow:0 4px 0 #6c3483}
+    .btn-purple:hover{transform:translateY(-2px);box-shadow:0 6px 0 #6c3483}
+    .btn-gold{background:linear-gradient(180deg,#ffe08a,#ffd166);color:var(--dark);box-shadow:0 4px 0 #c9a227}
+    .btn-gold:hover{transform:translateY(-2px);box-shadow:0 6px 0 #c9a227}
+    .btn-gray{background:linear-gradient(180deg,#95a5a6,#7f8c8d);color:white;box-shadow:0 4px 0 #5d6d7e;font-size:.82rem;padding:.38rem .95rem}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+
+    /* TRAINING */
+    .train-box{
+      background:white;border-radius:14px;padding:1rem;max-width:420px;margin:0 auto;
+      box-shadow:0 6px 0 rgba(0,0,0,.08);border:3px solid var(--gold);text-align:center;
+    }
+    .trivia-q{font-size:1.05rem;font-weight:700;color:var(--blue);margin-bottom:.7rem;line-height:1.35}
+    .trivia-opts{display:flex;flex-direction:column;gap:.45rem}
+    .trivia-btn{
+      font-family:'Nunito';font-size:.92rem;padding:.55rem .8rem;border:3px solid var(--blue);
+      border-radius:12px;background:white;cursor:pointer;font-weight:600;transition:all .15s;
+    }
+    .trivia-btn:hover{background:#e8f0fe}
+    .trivia-btn.correct{background:#d4edda;border-color:var(--green)}
+    .trivia-btn.wrong{background:#f8d7da;border-color:var(--red)}
+
+    .react-area{margin-top:.8rem}
+    .react-timer{font-family:'Fredoka';font-size:1.4rem;color:var(--blue);margin-bottom:.5rem}
+    .react-btns{display:flex;justify-content:center;gap:12px;margin:.6rem 0}
+    .react-btn{
+      width:70px;height:70px;border-radius:14px;border:4px solid #555;background:#ddd;
+      font-size:1.6rem;cursor:pointer;transition:all .12s;box-shadow:0 4px 0 #888;
+    }
+    .react-btn.lit{background:linear-gradient(180deg,#2ecc71,#27ae60);border-color:#1e8449;
+      box-shadow:0 4px 0 #1e8449,0 0 18px rgba(46,204,113,.6);transform:scale(1.08)}
+    .react-btn:active{transform:scale(.92)}
+    .train-score{font-size:1.2rem;font-weight:800;color:var(--blue);margin-top:.4rem}
+
+    #shopDialogue{display:block;margin-top:.3rem;font-style:italic;color:#1a1a2e}
+    .howto{
+      background:#fff8e7;border:3px solid var(--gold);border-radius:11px;padding:.6rem .85rem;
+      max-width:400px;margin:0 auto .6rem;font-size:.86rem;line-height:1.4;text-align:center;
+    }
+    .turn-banner{text-align:center;font-family:'Fredoka';font-size:1.05rem;font-weight:700;padding:.32rem;margin-bottom:.32rem;border-radius:9px}
+    .turn-you{background:#d5f5e3;color:#1e8449}
+    .turn-them{background:#fadbd8;color:#922b21}
+    .turn-over{background:#fef9e7;color:#7d6608}
+
+    .health-bars{display:flex;justify-content:space-between;max-width:360px;margin:0 auto .4rem;gap:10px}
+    .hp-box{flex:1;text-align:center}
+    .hp-box .name{font-family:'Fredoka';font-size:.82rem;margin-bottom:2px}
+    .hp-bar{height:14px;background:#ddd;border-radius:8px;overflow:hidden;border:2px solid #333}
+    .hp-fill{height:100%;transition:width .3s}
+    .hp-player{background:linear-gradient(90deg,#27ae60,#2ecc71)}
+    .hp-enemy{background:linear-gradient(90deg,#e74c3c,#c0392b)}
+    .energy-wrap{max-width:360px;margin:0 auto .45rem;text-align:center}
+    .energy-label{font-family:'Fredoka';font-size:.82rem;margin-bottom:2px;color:#1a5276}
+    .energy-bar{height:12px;background:#d5dbdb;border-radius:8px;overflow:hidden;border:2px solid #1a5276}
+    .energy-fill{height:100%;background:linear-gradient(90deg,#3498db,#5dade2);transition:width .25s;border-radius:6px}
+    .practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.55rem;margin:.7rem auto;max-width:420px}
+    .practice-card{
+      background:white;border-radius:12px;padding:.65rem .4rem;text-align:center;cursor:pointer;
+      box-shadow:0 4px 0 rgba(0,0,0,.08);border:3px solid transparent;transition:all .2s;
+    }
+    .practice-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+    .practice-card .flag{font-size:1.7rem}
+    .practice-card h4{font-family:'Fredoka';font-size:.8rem;color:var(--blue);margin:.15rem 0}
+    .practice-card .hint{font-size:.68rem;color:#666}
+    .move-btn .en-cost{font-size:.65rem;opacity:.9;display:block;margin-top:1px}
+    #practiceSelect{display:block}
+    #matchArena{display:none}
+
+    .move-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:.5rem auto;max-width:400px}
+    .move-btn{
+      font-family:'Fredoka';font-size:.8rem;padding:.4rem .75rem;border:none;border-radius:10px;
+      background:linear-gradient(180deg,#3498db,#2980b9);color:white;cursor:pointer;
+      box-shadow:0 3px 0 #1a5276;transition:all .12s;
+    }
+    .move-btn:hover:not(:disabled){transform:translateY(-2px) scale(1.04)}
+    .move-btn:disabled{opacity:.4;cursor:not-allowed}
+    .move-btn.finisher{background:linear-gradient(180deg,#e74c3c,#c0392b);box-shadow:0 3px 0 #7b241c}
+    .move-btn.selected-move{animation:movePulse .4s ease;box-shadow:0 0 0 3px #ffd166,0 3px 0 #1a5276}
+    @keyframes movePulse{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+    .match-log{
+      background:rgba(0,0,0,.72);color:#fff;border-radius:10px;padding:.5rem .8rem;
+      max-width:360px;margin:.4rem auto;font-size:.84rem;min-height:36px;text-align:center;
+    }
+
+    .store-grid,.moves-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin-top:.7rem;
+    }
+    .card{
+      background:white;border-radius:12px;padding:.8rem .65rem;text-align:center;
+      box-shadow:0 5px 0 rgba(0,0,0,.07);border:3px solid transparent;transition:all .2s;position:relative;
+    }
+    .card:hover{transform:translateY(-3px);border-color:var(--purple)}
+    .card.owned{border-color:var(--green);background:#e8f8f5}
+    .card .icon{font-size:1.8rem;margin-bottom:.18rem}
+    .card h3{font-family:'Fredoka';font-size:.9rem;color:var(--blue);margin-bottom:.12rem}
+    .card p{font-size:.76rem;line-height:1.3;margin-bottom:.3rem;min-height:2.2em}
+    .card .price{font-weight:800;color:var(--purple);margin-bottom:.28rem}
+    .card .owned-tag{position:absolute;top:4px;right:4px;background:var(--green);color:white;font-size:.55rem;font-weight:800;padding:2px 5px;border-radius:6px}
+    .gear-card{border-color:#f39c12}
+    .gear-card.owned{border-color:#f39c12;background:#fef9e7}
+
+    /* ===== WRESTLING EMPORIUM SHOP LOOK ===== */
+    #shop {
+      background: linear-gradient(180deg, #3e2723 0%, #5d4037 40%, #6d4c41 100%);
+      border-radius: 16px;
+      padding: 1.2rem 1rem 2rem;
+      box-shadow: inset 0 0 40px rgba(0,0,0,.3);
+    }
+    #shop h2, #shop h3 { color: #ffe0b2 !important; text-shadow: 1px 1px 2px #000; }
+    #shop .howto {
+      background: rgba(255,248,231,.95) !important;
+      border: 3px solid #8d6e63 !important;
+      border-radius: 12px;
+      position: relative;
+    }
+    .shop-owner {
+      display: flex; align-items: center; gap: 10px; margin-bottom: .4rem;
+    }
+    .shop-owner .bot-portrait {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, #3498db, #2c3e50);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; border: 3px solid #f1c40f;
+      box-shadow: 0 2px 6px rgba(0,0,0,.3);
+    }
+    .shelf {
+      background: linear-gradient(180deg, #a1887f, #8d6e63);
+      border-radius: 8px;
+      padding: 12px 10px 16px;
+      margin: .6rem 0 1rem;
+      box-shadow: 0 6px 0 #5d4037, inset 0 2px 4px rgba(0,0,0,.2);
+      border: 2px solid #6d4c41;
+    }
+    .shelf-label {
+      font-family: 'Fredoka'; font-weight: 700; color: #fff8e7;
+      text-align: center; margin-bottom: 8px; font-size: .95rem;
+      text-shadow: 1px 1px 1px #000;
+    }
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .card {
+      background: linear-gradient(180deg, #fff, #f5f5f5);
+      border-radius: 10px;
+      padding: .7rem .5rem .6rem;
+      text-align: center;
+      box-shadow: 0 4px 0 rgba(0,0,0,.15), 0 1px 3px rgba(0,0,0,.1);
+      border: 2px solid #d7ccc8;
+      transition: all .15s;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 8px 0 rgba(0,0,0,.12), 0 0 12px rgba(241,196,15,.4);
+      border-color: #f1c40f;
+    }
+    .card.owned { border-color: #27ae60; background: linear-gradient(180deg, #e8f8f5, #d5f5e3); }
+    .card .icon { font-size: 2rem; margin-bottom: .1rem; filter: drop-shadow(0 2px 2px rgba(0,0,0,.15)); }
+    .card h3 { font-family: 'Fredoka'; font-size: .85rem; color: #1a1a2e; margin-bottom: .08rem; }
+    .card p { font-size: .72rem; line-height: 1.25; margin-bottom: .25rem; min-height: 2em; color: #444; }
+    .card .price { font-weight: 800; color: #8e44ad; margin-bottom: .2rem; font-size: .8rem; }
+    .gear-card { border-color: #e67e22; }
+    .gear-card.owned { border-color: #e67e22; background: linear-gradient(180deg, #fef9e7, #fdebd0); }
+
+
+    .territory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin-top:.65rem}
+    .territory{
+      background:white;border-radius:11px;padding:.65rem .5rem;text-align:center;cursor:pointer;
+      box-shadow:0 4px 0 rgba(0,0,0,.07);border:3px solid transparent;transition:all .2s;
+    }
+    .territory:hover{transform:translateY(-3px);border-color:var(--gold)}
+    .territory.cleared{border-color:var(--green);background:#e8f8f5}
+    .territory.locked{opacity:.5;cursor:not-allowed}
+    .territory .flag{font-size:1.8rem}
+    .territory h3{font-family:'Fredoka';font-size:.85rem;margin:.1rem 0}
+    .territory .opp{font-size:.68rem;color:var(--red);font-weight:700}
+
+    .ticket-box{
+      background:linear-gradient(135deg,#fef9e7,#fdebd0);border:4px solid var(--gold);border-radius:16px;
+      padding:1rem;max-width:380px;margin:1rem auto;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.08);
+    }
+    .ticket-box h3{font-family:'Fredoka';color:#b7950b;margin-bottom:.4rem}
+    .ticket-box.owned{background:linear-gradient(135deg,#e8f8f5,#d5f5e3);border-color:var(--green)}
+
+    .belt{
+      display:inline-block;background:linear-gradient(90deg,#f1c40f,#f39c12);color:#5d4e00;
+      font-family:'Fredoka';font-weight:800;padding:.2rem .6rem;border-radius:14px;
+      box-shadow:0 2px 0 #b7950b;margin:.18rem;font-size:.78rem;
+    }
+
+    .earn-pop{
+      position:fixed;font-family:'Fredoka';font-weight:800;font-size:1.2rem;
+      color:#9b59b6;text-shadow:2px 2px 0 #4a235a;pointer-events:none;z-index:300;
+      animation:earnUp 1.2s ease forwards;
+    }
+    @keyframes earnUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-50px)}}
+
+    .phase-tag{
+      display:inline-block;font-family:'Fredoka';font-size:.75rem;padding:2px 8px;border-radius:10px;
+      margin-left:6px;vertical-align:middle;
+    }
+    .phase-local{background:#85c1e9;color:#1a5276}
+    .phase-main{background:#f5b041;color:#7d6608}
+    .phase-legend{background:#c0392b;color:white}
+
+    footer{text-align:center;padding:.95rem;font-size:.8rem;opacity:.8}
+
+    /* Recky */
+    .recky-panel{
+      background:linear-gradient(160deg,#fffef5,#ffeaa7);
+      border:4px solid #8e44ad;border-radius:16px;
+      padding:.85rem;max-width:420px;margin:.85rem auto;
+      box-shadow:0 6px 0 #6c3483, 0 0 0 3px #f9e79f;
+      display:flex;gap:.75rem;align-items:center;text-align:left;
+    }
+    .recky-panel .cat{
+      width:88px;height:88px;flex-shrink:0;
+      background:#fff;border-radius:14px;border:3px solid #5d6d7e;
+      box-shadow:0 3px 0 rgba(0,0,0,.15);padding:4px;
+    }
+    .recky-panel .cat svg{width:100%;height:100%;display:block}
+    .recky-panel .bubble{flex:1;font-size:.9rem;line-height:1.4}
+    .recky-panel .bubble strong{color:#6c3483;font-size:1.05rem;font-family:'Fredoka'}
+    .recky-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:.5rem}
+    .recky-in-ring{
+      position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+      width:56px;height:56px;z-index:15;
+      animation:reckyBob 1.2s ease-in-out infinite;pointer-events:none;
+      filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));
+      background:rgba(255,255,255,.85);border-radius:10px;padding:2px;
+      border:2px solid #8e44ad;
+    }
+    .recky-in-ring svg{width:100%;height:100%}
+    @keyframes reckyBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+
+    /* Entrance */
+    .entrance-overlay{
+      position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:25;display:flex;
+      flex-direction:column;align-items:center;justify-content:center;color:white;
+      font-family:'Fredoka';animation:fade .3s ease;
+    }
+    .entrance-overlay .dancer{font-size:3rem;animation:entranceDance 0.4s ease infinite alternate}
+    @keyframes entranceDance{
+      0%{transform:translateX(-12px) rotate(-8deg) scale(1)}
+      100%{transform:translateX(12px) rotate(8deg) scale(1.1)}
+    }
+
+    /* Move-specific anims */
+    .fighter.anim-slam{animation:moveSlam .45s ease}
+    .fighter.anim-aerial{animation:moveAerial .55s ease}
+    .fighter.anim-snap{animation:moveSnap .4s ease}
+    .fighter.anim-spin{animation:moveSpin .5s ease}
+    @keyframes moveSlam{0%{transform:translateY(0)}40%{transform:translateY(-25px)}100%{transform:translateY(0) scaleY(.9)}}
+    @keyframes moveAerial{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-40px) scale(1.1)}70%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+    @keyframes moveSnap{0%{transform:translateX(0)}50%{transform:translateX(30px) rotate(15deg)}100%{transform:translateX(0)}}
+    @keyframes moveSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
+    .ring.flash-gold{animation:flashGold .4s ease}
+    .ring.flash-purple{animation:flashPurple .4s ease}
+    .ring.flash-red{animation:flashRed .45s ease}
+    @keyframes flashGold{0%,100%{box-shadow:0 10px 25px rgba(0,0,0,.35)}50%{box-shadow:0 0 40px #f1c40f,0 10px 25px rgba(0,0,0,.35)}}
+    @keyframes flashPurple{0%,100%{box-shadow:0 10px 25px rgba(0,0,0,.35)}50%{box-shadow:0 0 40px #9b59b6,0 10px 25px rgba(0,0,0,.35)}}
+    @keyframes flashRed{0%,100%{box-shadow:0 10px 25px rgba(0,0,0,.35)}50%{box-shadow:0 0 45px #e74c3c,0 10px 25px rgba(0,0,0,.35)}}
+
+    .temp-boost{
+      display:inline-block;background:#8e44ad;color:white;font-size:.72rem;font-weight:800;
+      padding:2px 8px;border-radius:10px;margin-left:4px;font-family:'Fredoka';
+    }
+    .fighter.explode{animation:creatureExplode .9s ease forwards}
+    .fighter.fall-out{animation:creatureFall .9s ease forwards}
+    .fighter.splat{animation:creatureSplat .8s ease forwards}
+    .fighter.fly-away{animation:creatureFly .9s ease forwards}
+    @keyframes creatureExplode{
+      0%{transform:scaleX(-1) scale(1);opacity:1}
+      40%{transform:scaleX(-1) scale(1.4);opacity:1}
+      100%{transform:scaleX(-1) scale(0.1) rotate(40deg);opacity:0}
+    }
+    @keyframes creatureFall{
+      0%{transform:scaleX(-1) translateY(0) rotate(0);opacity:1}
+      100%{transform:scaleX(-1) translateY(80px) rotate(90deg);opacity:0}
+    }
+    @keyframes creatureSplat{
+      0%{transform:scaleX(-1) scale(1,1)}
+      50%{transform:scaleX(-1) scale(1.3,.4)}
+      100%{transform:scaleX(-1) scale(1.5,.15);opacity:0}
+    }
+    @keyframes creatureFly{
+      0%{transform:scaleX(-1) translate(0,0) rotate(0);opacity:1}
+      100%{transform:scaleX(-1) translate(60px,-90px) rotate(-25deg);opacity:0}
+    }
+    .boom-text{
+      position:absolute;left:55%;top:35%;font-size:1.6rem;font-family:'Fredoka';font-weight:800;
+      color:#e74c3c;z-index:30;animation:impactPop .9s ease forwards;pointer-events:none;
+      text-shadow:2px 2px 0 #fff;
+    }
+
+    @media(max-width:480px){
+      .ring{height:195px}.fighter{width:56px;height:78px}
+      .react-btn{width:58px;height:58px;font-size:1.3rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎄 Lil Wimp's Christmas Wrestling Wonderland! 🎄</h1>
+    <p class="subtitle">From skinny kid → Christmas wrestler → defeat the Grinch Boss!</p>
+  </header>
+
+  <div class="top-bar">
+    <span>🟣 <span class="pog" id="pogDisplay">0</span> Poggers</span>
+    <span>🏆 <span id="rankDisplay">Lil Wimp</span></span>
+    <span id="beltDisplay"></span>
+  </div>
+
+  <nav>
+    <button class="nav-btn active" data-s="home">🏠 Home</button>
+    <button class="nav-btn" data-s="chars">👤 Character</button>
+    <button class="nav-btn" data-s="train">🏋️ Train</button>
+    <button class="nav-btn" data-s="career">🗺️ Career</button>
+    <button class="nav-btn" data-s="match">🏋️ Practice</button>
+    <button class="nav-btn purple" data-s="shop">🛒 Shop</button>
+    <button class="nav-btn" data-s="mymoves">📜 Stats</button>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="section active">
+    <div class="ring" id="homeRing">
+      <div class="mat"></div>
+      <div class="rope r1"></div><div class="rope r2"></div><div class="rope r3"></div>
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="fighter player" id="homePlayer"></div>
+    </div>
+    <p style="text-align:center;font-family:'Fredoka';font-size:1.05rem;color:var(--blue);margin-bottom:.2rem" id="homeName">Lil Wimp</p>
+    <div style="text-align:center" id="lookBadge"></div>
+    <div class="stats-panel" id="statsPanel"></div>
+    <div style="text-align:center;margin-top:.55rem">
+      <button class="btn btn-red" onclick="show('train')">🏋️ Train</button>
+      <button class="btn btn-gold" style="margin-left:5px" onclick="show('career')">🗺️ Career</button>
+      <button class="btn btn-purple" style="margin-left:5px" onclick="show('chars')">👤 Character</button>
+    </div>
+    <div style="text-align:center;margin-top:.55rem">
+      <button class="btn btn-gray" onclick="resetGame()">🔄 Reset Progress</button>
+    </div>
+    <div class="howto" style="margin-top:.9rem;background:#2d1b4e;color:#fff;border:3px solid #ff6b35;padding:.6rem;border-radius:12px">
+      <strong>🎄 CHRISTMAS SPECIAL 🎄</strong><br>
+      Train on Santas & elves! Unlock limited seasonal moves (some permanent, some expire)!<br>
+      <strong>Your journey:</strong><br>
+      1. Train (trivia + reaction lights)<br>
+      2. Beat silly local wrestlers<br>
+      3. Buy a <strong>Main Circuit Ticket</strong><br>
+      4. Fight real legends · defeat <strong style="color:var(--barnaby)">Barnaby</strong><br>
+      5. Clear Legends Circuit → spend Poggers to unlock classic wrestlers!
+    </div>
+    <div class="recky-panel" id="reckyPanel">
+      <div class="cat" id="reckyCat"></div>
+      <div class="bubble">
+        <strong>Snowcat Recky</strong>
+        <div id="reckyText">Hi! I'm Recky, your imaginary friend. Tap below for tips or a surprise gift!</div>
+        <div class="recky-actions">
+          <button class="btn btn-purple" style="font-size:.78rem;padding:.3rem .7rem" onclick="reckyTip()">💬 Tip</button>
+          <button class="btn btn-gold" style="font-size:.78rem;padding:.3rem .7rem" onclick="reckyGift()">🎁 Gift</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARACTER -->
+  <section id="chars" class="section">
+    <h2 style="text-align:center;font-family:'Fredoka';color:var(--blue)">👤 Characters</h2>
+    <p style="text-align:center;margin:.2rem 0 .55rem;font-size:.9rem" id="charHint">Beat Barnaby to unlock the legends!</p>
+    <div class="char-grid" id="charGrid"></div>
+  </section>
+
+  <!-- TRAIN -->
+  <section id="train" class="section">
+    <h2 style="text-align:center;font-family:'Fredoka';color:var(--blue)">🏋️ Advanced Training</h2>
+    <p style="text-align:center;margin:.2rem 0 .5rem;font-size:.9rem">Answer trivia for bonus time, then hit the lit button!</p>
+    <div class="train-box" id="trainBox">
+      <div id="trainPhase">Loading...</div>
+    </div>
+  </section>
+
+  <!-- CAREER -->
+  <section id="career" class="section">
+    <h2 style="text-align:center;font-family:'Fredoka';color:var(--blue)">🗺️ Career Path</h2>
+    <div id="careerContent"></div>
+  </section>
+
+  <!-- MATCH -->
+  <section id="match" class="section">
+    <h2 style="text-align:center;font-family:'Fredoka';color:var(--blue)" id="matchTitle">🎄 Christmas Practice Ring</h2>
+
+    <div id="practiceSelect">
+      <p style="text-align:center;margin:.3rem 0 .5rem;font-size:.9rem">Spar Christmas Santas, elves, and classic goofs to practice moves and earn Poggers!<br><small>Moves cost <strong>Energy</strong> — manage it wisely.</small></p>
+      <div class="practice-grid" id="practiceGrid"></div>
+    </div>
+
+    <div id="matchArena">
+      <div class="howto" id="matchHelp">
+        <strong>Strategy:</strong> Strong moves cost more Energy. Rest recovers Energy. Don't empty your meter!
+      </div>
+      <div class="turn-banner turn-you" id="turnBanner">YOUR TURN – Pick a move!</div>
+      <div class="health-bars">
+        <div class="hp-box"><div class="name" id="pName">You</div><div class="hp-bar"><div class="hp-fill hp-player" id="pHP" style="width:100%"></div></div></div>
+        <div class="hp-box"><div class="name" id="eName">Opponent</div><div class="hp-bar"><div class="hp-fill hp-enemy" id="eHP" style="width:100%"></div></div></div>
+      </div>
+      <div class="energy-wrap">
+        <div class="energy-label">⚡ Energy <span id="enText">100</span>/100</div>
+        <div class="energy-bar"><div class="energy-fill" id="pEN" style="width:100%"></div></div>
+      </div>
+      <div class="ring" id="matchRing">
+        <div class="mat"></div>
+        <div class="rope r1"></div><div class="rope r2"></div><div class="rope r3"></div>
+        <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+        <div class="fighter player" id="matchPlayer"></div>
+        <div class="fighter enemy" id="matchEnemy"></div>
+      </div>
+      <div class="match-log" id="matchLog">Pick a move!</div>
+      <div class="move-buttons" id="moveButtons"></div>
+      <div style="text-align:center;margin-top:.55rem">
+        <button class="btn btn-gold" id="nextMatchBtn" style="display:none" onclick="afterMatch()">Continue</button>
+        <button class="btn btn-gray" id="backPracticeBtn" style="display:none;margin-left:6px" onclick="showPracticeSelect()">Back to Practice</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP / WRESTLING STORE -->
+  <section id="shop" class="section">
+    <h2 style="text-align:center;font-family:'Fredoka';color:var(--blue)">🏪 Lil Wimp's Wrestling Emporium</h2>
+    <div class="howto">
+      <div class="shop-owner">
+        <div class="bot-portrait">🤖</div>
+        <div>
+          <strong>Rob's Bot</strong> (shop owner)<br>
+          <small>Beep-boop! Welcome to the emporium.</small>
+        </div>
+      </div>
+      <em id="shopDialogue">"Welcome, champ! I've restocked the shelves. Moves and gear, all priced in Poggers. What can I get for you today?"</em>
+    </div>
+    <div class="shelf">
+      <div class="shelf-label">📜 Move Shelves</div>
+      <div class="store-grid" id="shopGrid"></div>
+    </div>
+    <div class="shelf">
+      <div class="shelf-label">🎽 Gear Racks</div>
+      <div class="store-grid" id="gearGrid"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="mymoves" class="section">
+    <h2 style="text-align:center;font-family:'Fredoka';color:var(--blue)">📜 Stats, Gear & Moves</h2>
+    <div style="text-align:center;margin:.45rem 0" id="lookBadge2"></div>
+    <div class="stats-panel" id="statsPanel2"></div>
+    <div class="moves-grid" id="myMovesGrid" style="margin-top:.75rem"></div>
+  </section>
+
+  <footer>🎄 From Lil Wimp to Christmas Legend • Train smart • Defeat the Grinch Boss! 🎄</footer>
+
+  <script>
+    // ===== DATA =====
+    const LEGENDS = [
+      {id:'andre',name:'Andre the Giant',short:'Andre',unlockCost:80},
+      {id:'macho',name:'Macho Man',short:'Macho',unlockCost:70},
+      {id:'jake',name:'Jake the Snake',short:'Jake',unlockCost:70},
+      {id:'warrior',name:'Ultimate Warrior',short:'Warrior',unlockCost:75},
+      {id:'bret',name:'Bret Hart',short:'Bret',unlockCost:70},
+      {id:'piper',name:'Roddy Piper',short:'Piper',unlockCost:65}
+    ];
+
+    // Extra playable unlocks from Legends Circuit (after all circuits cleared)
+    const EXTRA_PLAYABLE = [
+      {id:'doink',name:'Doink the Clown',short:'Doink',unlockCost:55},
+      {id:'dino',name:'Dino Bravo',short:'Dino',unlockCost:60},
+      {id:'akeem',name:'Akeem',short:'Akeem',unlockCost:60},
+      {id:'eddie',name:'Eddie Guerrero',short:'Eddie',unlockCost:75},
+      {id:'hogan',name:'Hulk Hogan',short:'Hogan',unlockCost:100},
+      {id:'yoko',name:'Yokozuna',short:'Yoko',unlockCost:90},
+      {id:'kane',name:'Kane',short:'Kane',unlockCost:95},
+      {id:'hhh',name:'Triple H',short:'HHH',unlockCost:95},
+      {id:'goldberg',name:'Goldberg',short:'Goldberg',unlockCost:100},
+      {id:'taker',name:'The Undertaker',short:'Taker',unlockCost:120}
+    ];
+
+    const MOVES = [
+      {id:'bodyslam',name:'Body Slam',icon:'💪',desc:'Basic power move',cost:25,dmg:14,type:'power',energy:18,anim:'slam'},
+      {id:'clothesline',name:'Clothesline',icon:'🤜',desc:'Fast low-energy hit',cost:30,dmg:12,type:'speed',energy:12,anim:'snap'},
+      {id:'suplex',name:'Suplex',icon:'🔄',desc:'Technical power',cost:45,dmg:19,type:'tech',energy:22,anim:'spin'},
+      {id:'elbow',name:'Elbow Drop',icon:'💫',desc:'Aerial smash',cost:50,dmg:22,type:'power',energy:26,anim:'aerial'},
+      {id:'ddt',name:'DDT',icon:'🐍',desc:'Strong snap move',cost:55,dmg:18,type:'tech',energy:20,anim:'snap'},
+      {id:'bigboot',name:'Big Boot',icon:'🥾',desc:'Heavy kick',cost:35,dmg:16,type:'power',energy:16,anim:'slam'},
+      {id:'atomic',name:'Atomic Drop',icon:'⬇️',desc:'Good vs big foes',cost:50,dmg:20,type:'tech',energy:24,anim:'slam'},
+      {id:'hipcheck',name:'Wimp Hip Check',icon:'🦛',desc:'Funny low-cost bump',cost:28,dmg:11,type:'speed',energy:10,anim:'snap'},
+      {id:'headbutt',name:'Dizzy Headbutt',icon:'🤯',desc:'Risky, hurts both a little',cost:40,dmg:21,type:'power',energy:20,anim:'slam'},
+      {id:'taunt',name:'Epic Taunt',icon:'😏',desc:'Low damage, restores 22 Energy!',cost:35,dmg:6,type:'speed',energy:0,restore:22,anim:'spin'},
+      {id:'legdrop',name:'Atomic Leg Drop',icon:'🦵',desc:'Classic top-rope style',cost:55,dmg:24,type:'power',energy:28,anim:'aerial'},
+      {id:'powerbomb',name:'Powerbomb',icon:'💣',desc:'Lift and slam hard',cost:60,dmg:26,type:'power',energy:30,anim:'slam'},
+      {id:'figurefour',name:'Figure-Four',icon:'🦵',desc:'Tech submission pressure',cost:48,dmg:17,type:'tech',energy:18,anim:'spin'},
+      {id:'stunner',name:'Stunner',icon:'😵‍💫',desc:'Sudden sit-down smash',cost:58,dmg:25,type:'speed',energy:26,anim:'snap'},
+      {id:'tombstone',name:'Tombstone',icon:'🪦',desc:'Heavy kneel slam finisher-tier',cost:85,dmg:32,type:'finisher',energy:36,anim:'slam'},
+      {id:'finisher',name:'Wimp-to-Champ Splash',icon:'🌊',desc:'Your signature finisher!',cost:90,dmg:36,type:'finisher',energy:32,anim:'aerial'}
+    ];
+
+    const GEAR = [
+      {id:'headband',name:'Athletic Headband',icon:'🏋️',desc:'Sweatband +1 Technique. Changes look!',cost:35,stat:'tec',bonus:1,look:1},
+      {id:'muscles',name:'Muscle Milk',icon:'💪',desc:'Arms & chest bigger +2 Strength!',cost:50,stat:'str',bonus:2,look:2},
+      {id:'boots',name:'Pro Boots',icon:'🥾',desc:'Wrestling boots +1 Speed',cost:40,stat:'spd',bonus:1,look:1},
+      {id:'tights',name:'Wrestling Tights',icon:'🩳',desc:'Real pants +1 Charisma',cost:45,stat:'cha',bonus:1,look:2},
+      {id:'robe',name:'Entrance Robe',icon:'🧥',desc:'Superstar robe +2 Charisma',cost:65,stat:'cha',bonus:2,look:3},
+      {id:'beltgear',name:'Training Belt',icon:'🏆',desc:'Serious gear +2 Stamina',cost:80,stat:'sta',bonus:2,look:3},
+      {id:'gloves',name:'Grippy Gloves',icon:'🥊',desc:'Better holds +1 Technique',cost:38,stat:'tec',bonus:1,look:1},
+      {id:'protein',name:'Mega Protein',icon:'🥩',desc:'Serious bulk +2 Strength',cost:60,stat:'str',bonus:2,look:2},
+      {id:'energyband',name:'Energy Wristbands',icon:'⚡',desc:'+1 Speed & start matches with +10 Energy feel',cost:55,stat:'spd',bonus:1,look:2}
+    ];
+
+    // Silly local opponents (career)
+    const LOCAL_OPPS = [
+      {id:'bobby',name:'Bobby Balloon',short:'Balloon',hp:45,dmg:7,flag:'🎈',reward:18},
+      {id:'timmy',name:'Timmy Tinsel',short:'Tinsel',hp:50,dmg:8,flag:'✨',reward:20},
+      {id:'karen',name:'Karen Clipboard',short:'Karen',hp:55,dmg:9,flag:'📋',reward:22},
+      {id:'steve',name:'Soft Serve Steve',short:'Steve',hp:60,dmg:10,flag:'🍦',reward:25},
+      {id:'pete',name:'Pillow Pete',short:'Pete',hp:65,dmg:11,flag:'🛏️',reward:28}
+    ];
+
+    // Practice-only funny creatures
+    const PRACTICE_CREATURES = [
+      // Classic practice foes
+      {id:'nugget',name:'Nugget the Chicken',short:'Nugget',hp:40,dmg:6,flag:'🐔',reward:12,hint:'Bouncy bird'},
+      {id:'blob',name:'Jelly Blob',short:'Blob',hp:55,dmg:5,flag:'🟢',reward:14,hint:'Squishy'},
+      {id:'sock',name:'Sentient Sock',short:'Sock',hp:35,dmg:8,flag:'🧦',reward:11,hint:'Smelly'},
+      {id:'toaster',name:'Angry Toaster',short:'Toaster',hp:50,dmg:9,flag:'🍞',reward:15,hint:'Pops hard'},
+      {id:'pickle',name:'Pickle Rick...ish',short:'Pickle',hp:48,dmg:7,flag:'🥒',reward:13,hint:'Sour'},
+      {id:'cloud',name:'Grumpy Cloud',short:'Cloud',hp:60,dmg:8,flag:'☁️',reward:16,hint:'Moody'},
+      {id:'banana',name:'Banana Bandit',short:'Banana',hp:42,dmg:10,flag:'🍌',reward:14,hint:'Slippery'},
+      {id:'robot',name:'Rusty Robot',short:'Robot',hp:70,dmg:11,flag:'🤖',reward:18,hint:'Clanky'},
+      // 🎄 Christmas Specials
+      {id:'santa',name:'Santa Claus Wrestler',short:'Santa',hp:100,dmg:15,flag:'🎅',reward:28,hint:'Ho ho ho power'},
+      {id:'elf',name:'Elf Trickster',short:'Elf',hp:70,dmg:11,flag:'🧝',reward:20,hint:'Quick and crafty'},
+      {id:'reindeer',name:'Reindeer Rumble',short:'Reindeer',hp:95,dmg:14,flag:'🦌',reward:26,hint:'Dasher smash'},
+      {id:'snowman',name:'Snowman Smasher',short:'Snowman',hp:80,dmg:10,flag:'⛄',reward:22,hint:'Cold and hard'},
+      {id:'gingerbread',name:'Gingerbread Golem',short:'Ginger',hp:75,dmg:12,flag:'🍪',reward:21,hint:'Crumbling power'},
+      {id:'present',name:'Present Monster',short:'Present',hp:85,dmg:13,flag:'🎁',reward:24,hint:'Surprise attack'},
+      {id:'grinch',name:'Grinch Grappler',short:'Grinch',hp:110,dmg:16,flag:'💚',reward:30,hint:'Heartless but strong'},
+      {id:'nutcracker',name:'Nutcracker Knight',short:'Nut',hp:90,dmg:13,flag:'🥜',reward:25,hint:'Crack and smash'}
+    ];
+
+    const CHRISTMAS_MOVES = [
+      // Permanent hard-to-get specials (carry over after season)
+      {id:'santaslam',name:'Santa Slam',icon:'🎅',desc:'Permanent high-power aerial (hard to get)',cost:100,dmg:30,type:'power',energy:32,anim:'aerial',permanent:true},
+      {id:'reindeerrush',name:'Reindeer Rush',icon:'🦌',desc:'Permanent speed finisher-tier (carry over)',cost:115,dmg:32,type:'speed',energy:28,anim:'snap',permanent:true},
+      {id:'snowballbomb',name:'Snowball Bomb',icon:'❄️',desc:'Permanent heavy tech (rare)',cost:105,dmg:29,type:'tech',energy:30,anim:'spin',permanent:true},
+      // Seasonal that expire (available only during Christmas season)
+      {id:'jingleclothesline',name:'Jingle Clothesline',icon:'🔔',desc:'Seasonal fast hit (expires after season)',cost:40,dmg:15,type:'speed',energy:12,anim:'snap',seasonal:true},
+      {id:'candycanecrack',name:'Candy Cane Crack',icon:'🍬',desc:'Seasonal sticky power (expires)',cost:48,dmg:19,type:'power',energy:18,anim:'slam',seasonal:true},
+      {id:'giftbomb',name:'Gift Bomb',icon:'🎁',desc:'Seasonal surprise smash (expires)',cost:52,dmg:21,type:'power',energy:22,anim:'slam',seasonal:true},
+      {id:'hohoheadbutt',name:'Ho Ho Headbutt',icon:'😂',desc:'Seasonal dizzy hit (expires)',cost:42,dmg:16,type:'power',energy:16,anim:'slam',seasonal:true}
+    ];
+
+    const CHRISTMAS_GEAR = [
+      // Seasonal / easier gear
+      {id:'santahat',name:'Santa Hat',icon:'🎅',desc:'+2 Charisma & Technique (jolly style)',cost:45,stat:'tec',bonus:2},
+      {id:'elfboots',name:'Elf Boots',icon:'🧝',desc:'+2 Speed (quick steps)',cost:42,stat:'spd',bonus:2},
+      {id:'reindeerantlers',name:'Reindeer Antlers',icon:'🦌',desc:'+2 Strength (charge power)',cost:48,stat:'str',bonus:2},
+      {id:'snowmanscarf',name:'Snowman Scarf',icon:'⛄',desc:'+1 Stamina (warm and cold)',cost:38,stat:'sta',bonus:1},
+      {id:'candycanestick',name:'Candy Cane Stick',icon:'🍬',desc:'+2 Technique (sweet precision)',cost:50,stat:'tec',bonus:2},
+      {id:'gingerbreadarmor',name:'Gingerbread Armor',icon:'🍪',desc:'+2 Stamina (crumbly but tough)',cost:52,stat:'sta',bonus:2},
+      {id:'presentbow',name:'Giant Present Bow',icon:'🎀',desc:'+1 Speed & +1 Charisma (festive flair)',cost:46,stat:'spd',bonus:1},
+      {id:'snowgloves',name:'Snow Gloves',icon:'🧤',desc:'+1 Strength (cold grip)',cost:36,stat:'str',bonus:1},
+      // Permanent carry-over gear — REALLY hard to get
+      {id:'goldensleighbelt',name:'Golden Sleigh Belt',icon:'🛷',desc:'PERMANENT carry-over +4 Strength (legendary flight power). Extremely rare.',cost:900,stat:'str',bonus:4,permanent:true},
+      {id:'eternalsnowcrown',name:'Eternal Snowflake Crown',icon:'❄️',desc:'PERMANENT carry-over +4 Technique (once-in-a-lifetime icy legendary). Nearly impossible to afford.',cost:1300,stat:'tec',bonus:4,permanent:true}
+    ];
+
+
+    const MAIN_OPPS = [
+      {id:'piper',name:'Roddy Piper',short:'Piper',hp:130,dmg:18,territory:'uk'},
+      {id:'bret',name:'Bret Hart',short:'Bret',hp:150,dmg:20,territory:'canada'},
+      {id:'macho',name:'Macho Man',short:'Macho',hp:160,dmg:22,territory:'usa'},
+      {id:'warrior',name:'Ultimate Warrior',short:'Warrior',hp:175,dmg:24,territory:'germany'},
+      {id:'jake',name:'Jake the Snake',short:'Jake',hp:145,dmg:19,territory:'japan'},
+      {id:'barnaby',name:'Barnaby Arnold',short:'Barnaby',hp:220,dmg:26,territory:'final',boss:true}
+    ];
+
+    const MAIN_TERR = [
+      {id:'uk',name:'United Kingdom',flag:'🇬🇧',req:0,opponent:'piper',reward:32},
+      {id:'canada',name:'Canada',flag:'🇨🇦',req:1,opponent:'bret',reward:36},
+      {id:'usa',name:'United States',flag:'🇺🇸',req:2,opponent:'macho',reward:40},
+      {id:'germany',name:'Germany',flag:'🇩🇪',req:3,opponent:'warrior',reward:45},
+      {id:'japan',name:'Japan',flag:'🇯🇵',req:4,opponent:'jake',reward:50},
+      {id:'final',name:'Final Showdown',flag:'🏆',req:5,opponent:'barnaby',reward:130}
+    ];
+
+    // Legends Circuit (after Barnaby) — Undertaker is boss
+    const LEGENDS_OPPS = [
+      {id:'doink',name:'Doink the Clown',short:'Doink',hp:140,dmg:17,flag:'🤡'},
+      {id:'dino',name:'Dino Bravo',short:'Dino',hp:150,dmg:18,flag:'🦕'},
+      {id:'akeem',name:'Akeem',short:'Akeem',hp:160,dmg:19,flag:'🕺'},
+      {id:'eddie',name:'Eddie Guerrero',short:'Eddie',hp:155,dmg:20,flag:'🚗'},
+      {id:'hogan',name:'Hulk Hogan',short:'Hogan',hp:180,dmg:22,flag:'🇺🇸'},
+      {id:'yoko',name:'Yokozuna',short:'Yoko',hp:200,dmg:23,flag:'🍣'},
+      {id:'kane',name:'Kane',short:'Kane',hp:190,dmg:24,flag:'🔥'},
+      {id:'hhh',name:'Triple H',short:'HHH',hp:195,dmg:25,flag:'👑'},
+      {id:'goldberg',name:'Goldberg',short:'Goldberg',hp:210,dmg:27,flag:'💪'},
+      {id:'taker',name:'The Undertaker',short:'Taker',hp:250,dmg:30,flag:'☠️',boss:true}
+    ];
+    const LEGENDS_TERR = [
+      {id:'l1',name:'Clown Corner',flag:'🤡',req:0,opponent:'doink',reward:40},
+      {id:'l2',name:'Strongman Stage',flag:'🦕',req:1,opponent:'dino',reward:44},
+      {id:'l3',name:'Dance Hall',flag:'🕺',req:2,opponent:'akeem',reward:48},
+      {id:'l4',name:'Lowrider Lane',flag:'🚗',req:3,opponent:'eddie',reward:52},
+      {id:'l5',name:'Hulkamania',flag:'🇺🇸',req:4,opponent:'hogan',reward:58},
+      {id:'l6',name:'Sumo Summit',flag:'🍣',req:5,opponent:'yoko',reward:62},
+      {id:'l7',name:'Inferno',flag:'🔥',req:6,opponent:'kane',reward:68},
+      {id:'l8',name:'The Game',flag:'👑',req:7,opponent:'hhh',reward:72},
+      {id:'l9',name:'Spear Stadium',flag:'💪',req:8,opponent:'goldberg',reward:80},
+      {id:'l10',name:'The Graveyard',flag:'☠️',req:9,opponent:'taker',reward:150}
+    ];
+
+    const RECKY_TIPS = [
+      "🎄 Merry Christmas! Seasonal creatures give extra style points.",
+      "Santa Slam is a solid high-power move for seasonal matches.",
+      "Train every day — Strength and Stamina matter most against big guys!",
+      "Epic Taunt restores Energy. Use it when your meter is low.",
+      "Rest gives a lot of Energy but the opponent still hits you — time it well.",
+      "Save your finisher for when the opponent is already hurt.",
+      "Buy Energy Wristbands so matches start with extra Energy.",
+      "Practice on Christmas creatures to farm Poggers safely. 🎄",
+      "The Entrance Robe unlocks a dance before fights. Style points!",
+      "After Barnaby, the Legends Circuit opens. Undertaker is waiting…",
+      "Cheap moves like Clothesline keep pressure without draining you.",
+      "I'm a white cat and also your biggest fan. You've got this!"
+    ];
+
+    const TRIVIA = [
+      {q:'What does a wrestler do when they "sell" a move?',opts:['Ignore it','Act like it hurt','Buy it from the store','Laugh'],a:1},
+      {q:'What is a "finisher"?',opts:['The first move','A signature powerful move','A break in the match','The referee'],a:1},
+      {q:'Who was known as the Eighth Wonder of the World?',opts:['Hulk Hogan','Andre the Giant','John Cena','The Rock'],a:1},
+      {q:'What is a "suplex"?',opts:['A type of boot','A throw where you lift and flip the opponent','A dance','A belt'],a:1},
+      {q:'What does the referee count for a pin?',opts:['To 5','To 3','To 10','To 2'],a:1},
+      {q:'What is "kayfabe"?',opts:['A wrestling move','Keeping the story real to fans','A type of ring','A city'],a:1},
+      {q:'Which move involves jumping from the top rope?',opts:['Clothesline','Elbow Drop / Splash','Headlock','Wrist lock'],a:1},
+      {q:'What is the area outside the ring ropes called?',opts:['The mat','The apron','The stage','The tunnel'],a:1}
+    ];
+
+    const RANKS = ['Lil Wimp','Local Champ','Ticket Holder','Contender','Rising Star','Main Event','Legend'];
+    const LOOK_NAMES = ['Skinny Lil Wimp','Athletic Headband','Getting Buff','Real Wrestler','Superstar','Champion'];
+
+    // ===== STATE =====
+    let state = {
+      poggers: parseInt(localStorage.getItem('wPog')||'40'),
+      stats: JSON.parse(localStorage.getItem('wStats')||'{"str":3,"spd":3,"tec":3,"sta":3,"cha":3}'),
+      moves: JSON.parse(localStorage.getItem('wMoves')||'["bodyslam"]'),
+      gear: JSON.parse(localStorage.getItem('wGear')||'[]'),
+      localCleared: JSON.parse(localStorage.getItem('wLocal')||'[]'),
+      mainCleared: JSON.parse(localStorage.getItem('wMain')||'[]'),
+      legendsCleared: JSON.parse(localStorage.getItem('wLegends')||'[]'),
+      hasTicket: localStorage.getItem('wTicket')==='1',
+      beatBarnaby: localStorage.getItem('wBarnaby')==='1',
+      rankIdx: parseInt(localStorage.getItem('wRank')||'0'),
+      belts: JSON.parse(localStorage.getItem('wBelts')||'[]'),
+      charId: localStorage.getItem('wChar')||'wimp',
+      unlockedChars: JSON.parse(localStorage.getItem('wUnlocked')||'[]'),
+      wrestlerName: localStorage.getItem('wName')||'',
+      tempBoost: parseInt(localStorage.getItem('wBoost')||'0'),
+      lastGift: parseInt(localStorage.getItem('wLastGift')||'0')
+    };
+
+    function save(){
+      localStorage.setItem('wPog',state.poggers);
+      localStorage.setItem('wStats',JSON.stringify(state.stats));
+      localStorage.setItem('wMoves',JSON.stringify(state.moves));
+      localStorage.setItem('wGear',JSON.stringify(state.gear));
+      localStorage.setItem('wLocal',JSON.stringify(state.localCleared));
+      localStorage.setItem('wMain',JSON.stringify(state.mainCleared));
+      localStorage.setItem('wLegends',JSON.stringify(state.legendsCleared));
+      localStorage.setItem('wTicket',state.hasTicket?'1':'0');
+      localStorage.setItem('wBarnaby',state.beatBarnaby?'1':'0');
+      localStorage.setItem('wRank',state.rankIdx);
+      localStorage.setItem('wBelts',JSON.stringify(state.belts));
+      localStorage.setItem('wChar',state.charId);
+      localStorage.setItem('wUnlocked',JSON.stringify(state.unlockedChars||[]));
+      localStorage.setItem('wName',state.wrestlerName||'');
+      localStorage.setItem('wBoost',state.tempBoost||0);
+      localStorage.setItem('wLastGift',state.lastGift||0);
+    }
+
+    function earn(n){
+      state.poggers+=n;save();
+      document.getElementById('pogDisplay').textContent=state.poggers;
+      const el=document.createElement('div');el.className='earn-pop';
+      el.textContent='+'+n+' Poggers';el.style.left=(28+Math.random()*44)+'vw';el.style.top='40vh';
+      document.body.appendChild(el);setTimeout(()=>el.remove(),1200);
+    }
+
+    function lookLevel(){
+      let lvl=0;
+      state.gear.forEach(g=>{
+        const item=GEAR.find(x=>x.id===g);
+        if(item && item.look>lvl) lvl=item.look;
+      });
+      if(state.moves.length>=4) lvl=Math.max(lvl,2);
+      if(state.moves.includes('finisher')) lvl=Math.max(lvl,3);
+      if(state.beatBarnaby) lvl=Math.max(lvl,4);
+      return Math.min(lvl,5);
+    }
+
+    // ===== PIXEL ART – Lil Wimp evolves =====
+    function pixRecky(){
+      // Big clear white snowcat — easy to spot
+      return '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">'+
+        // outline body shadow
+        '<rect x="9" y="16" width="22" height="16" fill="#bdc3c7"/>'+
+        // white body
+        '<rect x="10" y="15" width="20" height="15" fill="#ffffff"/>'+
+        // head
+        '<rect x="11" y="6" width="18" height="14" fill="#ffffff"/>'+
+        // ears (pointy)
+        '<rect x="10" y="2" width="6" height="8" fill="#ffffff"/><rect x="12" y="3" width="3" height="5" fill="#f5b7b1"/>'+
+        '<rect x="24" y="2" width="6" height="8" fill="#ffffff"/><rect x="25" y="3" width="3" height="5" fill="#f5b7b1"/>'+
+        // face outline dots
+        '<rect x="11" y="6" width="18" height="1" fill="#d5dbdb"/>'+
+        // big eyes
+        '<rect x="14" y="10" width="4" height="5" fill="#1a252f"/>'+
+        '<rect x="22" y="10" width="4" height="5" fill="#1a252f"/>'+
+        '<rect x="15" y="11" width="2" height="2" fill="#5dade2"/>'+
+        '<rect x="23" y="11" width="2" height="2" fill="#5dade2"/>'+
+        // nose + mouth
+        '<rect x="18" y="15" width="4" height="3" fill="#e67e22"/>'+
+        '<rect x="17" y="18" width="2" height="1" fill="#1a252f"/><rect x="21" y="18" width="2" height="1" fill="#1a252f"/>'+
+        // cheeks
+        '<rect x="12" y="15" width="3" height="2" fill="#fadbd8"/><rect x="25" y="15" width="3" height="2" fill="#fadbd8"/>'+
+        // front paws
+        '<rect x="12" y="28" width="5" height="5" fill="#ffffff"/><rect x="23" y="28" width="5" height="5" fill="#ffffff"/>'+
+        '<rect x="13" y="31" width="3" height="2" fill="#f5b7b1"/><rect x="24" y="31" width="3" height="2" fill="#f5b7b1"/>'+
+        // fluffy tail
+        '<rect x="29" y="18" width="8" height="5" fill="#ffffff"/>'+
+        '<rect x="32" y="14" width="5" height="6" fill="#ffffff"/>'+
+        // collar so he pops
+        '<rect x="13" y="19" width="14" height="3" fill="#9b59b6"/>'+
+        '<rect x="18" y="19" width="4" height="3" fill="#f1c40f"/>'+
+        '</svg>';
+    }
+
+    function pixWimp(lvl){
+      // Super skinny wimp that evolves into a real wrestler
+      // lvl 0: stick figure kid  1: athletic headband  2: muscles  3: pro gear  4-5: champion
+      const skin='#f5cba7', hair='#6d4c41';
+      let extra='';
+
+      // HEAD (small for wimp, bigger later)
+      let hx=11, hw=10, hy=5, hh=9;
+      if(lvl>=3){ hx=10; hw=12; hy=3; hh=10; }
+
+      // BODY - very skinny at start
+      let bx=13, bw=6, by=15, bh=10;
+      let top='#aed6f1'; // pale blue tee
+      if(lvl>=1){ top='#5dade2'; bw=7; bx=12; }
+      if(lvl>=2){ top='#3498db'; bw=12; bx=10; bh=11; by=14; }
+      if(lvl>=3){ top='#e74c3c'; bw=16; bx=8; bh=12; by=14; }
+      if(lvl>=4){ top='#c0392b'; bw=18; bx=7; }
+      if(lvl>=5){ top='#922b21'; bw=20; bx=6; }
+
+      // ARMS - stick thin at start
+      let armW=2, armX1=10, armX2=20, armY=16, armH=8;
+      if(lvl>=1){ armW=2; armX1=9; armX2=21; }
+      if(lvl>=2){ armW=4; armX1=6; armX2=22; armH=10; armY=15; } // muscle arms
+      if(lvl>=3){ armW=5; armX1=4; armX2=23; armH=11; armY=15; }
+      if(lvl>=4){ armW=6; armX1=3; armX2=23; }
+
+      // LEGS - skinny then thicker
+      let legW=3, legX1=12, legX2=17, legY=26, legH=10;
+      let pants='#7f8c8d';
+      if(lvl>=1){ pants='#5d6d7e'; }
+      if(lvl>=2){ legW=4; legX1=11; legX2=17; pants='#2c3e50'; }
+      if(lvl>=3){ legW=5; legX1=10; legX2=17; pants='#1a4b8c'; legH=11; }
+      if(lvl>=4){ legW=6; legX1=9; legX2=17; pants='#1a252f'; }
+
+      // Athletic headband (not a bow) - thick sweatband
+      if(lvl>=1){
+        extra += '<rect x="9" y="3" width="14" height="3" fill="#e74c3c"/>';
+        extra += '<rect x="9" y="4" width="14" height="1" fill="#c0392b"/>';
+      }
+      // Muscle bulk outlines
+      if(lvl>=2){
+        extra += '<rect x="5" y="15" width="4" height="9" fill="'+skin+'"/>';
+        extra += '<rect x="23" y="15" width="4" height="9" fill="'+skin+'"/>';
+      }
+      // Championship belt / gold trim
+      if(lvl>=3){
+        extra += '<rect x="10" y="24" width="12" height="3" fill="#f1c40f"/>';
+      }
+      if(lvl>=4){
+        extra += '<rect x="8" y="1" width="16" height="2" fill="#9b59b6"/>';
+        extra += '<rect x="11" y="25" width="10" height="2" fill="#e67e22"/>';
+      }
+      if(lvl>=5){
+        extra += '<rect x="12" y="23" width="8" height="2" fill="#f39c12"/>';
+      }
+
+      // Nervous/wimpy face details at low levels
+      let mouth = lvl < 2
+        ? '<rect x="14" y="11" width="4" height="1" fill="#c0392b"/>'  // worried line
+        : '<path d="M13 11 Q16 13 19 11" stroke="#2c3e50" stroke-width="1" fill="none"/>';
+
+      return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">'+
+        extra+
+        // hair
+        '<rect x="'+(hx-1)+'" y="'+(hy-2)+'" width="'+(hw+2)+'" height="3" fill="'+hair+'"/>'+
+        // head
+        '<rect x="'+hx+'" y="'+hy+'" width="'+hw+'" height="'+hh+'" fill="'+skin+'"/>'+
+        // eyes (bigger/worried when wimpy)
+        (lvl<2
+          ? '<rect x="13" y="8" width="2" height="2" fill="#2c3e50"/><rect x="17" y="8" width="2" height="2" fill="#2c3e50"/>'
+          : '<rect x="12" y="7" width="2" height="2" fill="#2c3e50"/><rect x="18" y="7" width="2" height="2" fill="#2c3e50"/>')+
+        mouth+
+        // body
+        '<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" fill="'+top+'"/>'+
+        // arms
+        '<rect x="'+armX1+'" y="'+armY+'" width="'+armW+'" height="'+armH+'" fill="'+skin+'"/>'+
+        '<rect x="'+armX2+'" y="'+armY+'" width="'+armW+'" height="'+armH+'" fill="'+skin+'"/>'+
+        // legs
+        '<rect x="'+legX1+'" y="'+legY+'" width="'+legW+'" height="'+legH+'" fill="'+pants+'"/>'+
+        '<rect x="'+legX2+'" y="'+legY+'" width="'+legW+'" height="'+legH+'" fill="'+pants+'"/>'+
+        // shoes
+        '<rect x="'+(legX1-1)+'" y="36" width="'+(legW+2)+'" height="4" fill="#111"/>'+
+        '<rect x="'+(legX2-1)+'" y="36" width="'+(legW+2)+'" height="4" fill="#111"/>'+
+        '</svg>';
+    }
+
+    function pixLegend(id){
+      const S='shape-rendering="crispEdges"';
+      // Andre the Giant — very large frame
+      if(id==='andre') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="8" y="1" width="16" height="11" fill="#f5cba7"/><rect x="6" y="0" width="20" height="4" fill="#5d4037"/>'+
+        '<rect x="11" y="5" width="2" height="2" fill="#2c3e50"/><rect x="19" y="5" width="2" height="2" fill="#2c3e50"/>'+
+        '<rect x="4" y="12" width="24" height="16" fill="#e74c3c"/>'+
+        '<rect x="1" y="14" width="5" height="12" fill="#f5cba7"/><rect x="26" y="14" width="5" height="12" fill="#f5cba7"/>'+
+        '<rect x="6" y="28" width="8" height="10" fill="#1a4b8c"/><rect x="18" y="28" width="8" height="10" fill="#1a4b8c"/>'+
+        '<rect x="4" y="38" width="10" height="4" fill="#111"/><rect x="18" y="38" width="10" height="4" fill="#111"/>'+
+        '<rect x="10" y="26" width="12" height="3" fill="#f1c40f"/></svg>';
+      // Macho Man — sunglasses + colorful
+      if(id==='macho') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="8" y="0" width="16" height="5" fill="#ffd700"/><rect x="5" y="1" width="5" height="8" fill="#ff69b4"/><rect x="22" y="1" width="5" height="8" fill="#ff69b4"/>'+
+        '<rect x="10" y="5" width="12" height="9" fill="#f5cba7"/>'+
+        '<rect x="11" y="7" width="10" height="3" fill="#111"/><rect x="12" y="8" width="2" height="1" fill="#5dade2"/><rect x="18" y="8" width="2" height="1" fill="#5dade2"/>'+
+        '<rect x="8" y="14" width="16" height="12" fill="#ffd700"/><rect x="10" y="16" width="12" height="4" fill="#ff69b4"/>'+
+        '<rect x="3" y="16" width="5" height="10" fill="#ffd700"/><rect x="24" y="16" width="5" height="10" fill="#ffd700"/>'+
+        '<rect x="10" y="26" width="5" height="10" fill="#ffd700"/><rect x="17" y="26" width="5" height="10" fill="#ffd700"/>'+
+        '<rect x="8" y="36" width="7" height="4" fill="#fff"/><rect x="17" y="36" width="7" height="4" fill="#fff"/></svg>';
+      // Jake the Snake
+      if(id==='jake') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="10" y="2" width="12" height="10" fill="#f5cba7"/><rect x="8" y="0" width="16" height="4" fill="#5d4037"/>'+
+        '<rect x="12" y="5" width="2" height="2" fill="#111"/><rect x="18" y="5" width="2" height="2" fill="#111"/>'+
+        '<rect x="8" y="12" width="16" height="12" fill="#27ae60"/>'+
+        '<rect x="4" y="14" width="4" height="10" fill="#f5cba7"/><rect x="24" y="14" width="4" height="8" fill="#f5cba7"/>'+
+        '<rect x="26" y="8" width="4" height="16" fill="#2ecc71"/><rect x="27" y="6" width="2" height="3" fill="#1e8449"/>'+
+        '<rect x="10" y="24" width="5" height="12" fill="#2980b9"/><rect x="17" y="24" width="5" height="12" fill="#2980b9"/>'+
+        '<rect x="8" y="36" width="7" height="4" fill="#7f8c8d"/><rect x="17" y="36" width="7" height="4" fill="#7f8c8d"/></svg>';
+      // Ultimate Warrior
+      if(id==='warrior') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="10" y="2" width="12" height="10" fill="#f5cba7"/><rect x="8" y="0" width="16" height="3" fill="#5d4037"/>'+
+        '<rect x="10" y="4" width="4" height="3" fill="#e74c3c"/><rect x="18" y="4" width="4" height="3" fill="#e74c3c"/>'+
+        '<rect x="12" y="7" width="2" height="2" fill="#111"/><rect x="18" y="7" width="2" height="2" fill="#111"/>'+
+        '<rect x="6" y="12" width="20" height="12" fill="#e67e22"/>'+
+        '<rect x="1" y="14" width="6" height="11" fill="#e67e22"/><rect x="25" y="14" width="6" height="11" fill="#e67e22"/>'+
+        '<rect x="10" y="24" width="5" height="10" fill="#27ae60"/><rect x="17" y="24" width="5" height="10" fill="#27ae60"/>'+
+        '<rect x="8" y="34" width="7" height="5" fill="#27ae60"/><rect x="17" y="34" width="7" height="5" fill="#27ae60"/></svg>';
+      // Bret Hart — pink & black
+      if(id==='bret') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="10" y="2" width="12" height="10" fill="#f5cba7"/><rect x="8" y="0" width="16" height="5" fill="#2c3e50"/>'+
+        '<rect x="12" y="5" width="2" height="2" fill="#111"/><rect x="18" y="5" width="2" height="2" fill="#111"/>'+
+        '<rect x="8" y="12" width="16" height="12" fill="#e91e63"/><rect x="12" y="18" width="8" height="3" fill="#fff"/>'+
+        '<rect x="4" y="14" width="4" height="10" fill="#f5cba7"/><rect x="24" y="14" width="4" height="10" fill="#f5cba7"/>'+
+        '<rect x="10" y="24" width="5" height="12" fill="#2c3e50"/><rect x="17" y="24" width="5" height="12" fill="#2c3e50"/>'+
+        '<rect x="8" y="36" width="7" height="4" fill="#111"/><rect x="17" y="36" width="7" height="4" fill="#111"/></svg>';
+      // Roddy Piper — kilt colors / hot rod
+      if(id==='piper') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="10" y="2" width="12" height="10" fill="#f5cba7"/><rect x="8" y="0" width="16" height="4" fill="#5d4037"/>'+
+        '<rect x="12" y="5" width="2" height="2" fill="#111"/><rect x="18" y="5" width="2" height="2" fill="#111"/>'+
+        '<rect x="8" y="12" width="16" height="10" fill="#fff"/><rect x="10" y="14" width="12" height="3" fill="#e74c3c"/>'+
+        '<rect x="4" y="14" width="4" height="10" fill="#f5cba7"/><rect x="24" y="14" width="4" height="10" fill="#f5cba7"/>'+
+        '<rect x="10" y="22" width="5" height="12" fill="#c0392b"/><rect x="17" y="22" width="5" height="12" fill="#c0392b"/>'+
+        '<rect x="8" y="34" width="7" height="5" fill="#c0392b"/><rect x="17" y="34" width="7" height="5" fill="#c0392b"/></svg>';
+      // Hulk Hogan — blonde, bandana, goatee, big muscles, yellow/red
+      if(id==='hogan') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="8" y="1" width="16" height="4" fill="#e74c3c"/>'+
+        '<rect x="9" y="4" width="14" height="10" fill="#f5cba7"/>'+
+        '<rect x="8" y="3" width="16" height="3" fill="#f9e79f"/>'+
+        '<rect x="12" y="7" width="2" height="2" fill="#111"/><rect x="18" y="7" width="2" height="2" fill="#111"/>'+
+        '<rect x="14" y="11" width="4" height="2" fill="#5d4037"/>'+
+        '<rect x="5" y="14" width="22" height="13" fill="#f1c40f"/>'+
+        '<rect x="0" y="15" width="6" height="13" fill="#f5cba7"/><rect x="26" y="15" width="6" height="13" fill="#f5cba7"/>'+
+        '<rect x="9" y="27" width="6" height="11" fill="#c0392b"/><rect x="17" y="27" width="6" height="11" fill="#c0392b"/>'+
+        '<rect x="7" y="38" width="8" height="4" fill="#f1c40f"/><rect x="17" y="38" width="8" height="4" fill="#f1c40f"/>'+
+        '<rect x="12" y="18" width="8" height="2" fill="#c0392b"/></svg>';
+      // Yokozuna / large sumo — wide and heavy (Happy Humphrey energy)
+      if(id==='yoko') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="9" y="2" width="14" height="10" fill="#f5cba7"/><rect x="7" y="0" width="18" height="4" fill="#1a1a1a"/>'+
+        '<rect x="12" y="5" width="2" height="2" fill="#111"/><rect x="18" y="5" width="2" height="2" fill="#111"/>'+
+        '<rect x="2" y="12" width="28" height="18" fill="#1a1a1a"/>'+
+        '<rect x="0" y="16" width="5" height="12" fill="#f5cba7"/><rect x="27" y="16" width="5" height="12" fill="#f5cba7"/>'+
+        '<rect x="8" y="30" width="7" height="8" fill="#1a1a1a"/><rect x="17" y="30" width="7" height="8" fill="#1a1a1a"/>'+
+        '<rect x="6" y="38" width="9" height="4" fill="#111"/><rect x="17" y="38" width="9" height="4" fill="#111"/>'+
+        '<rect x="12" y="20" width="8" height="3" fill="#f1c40f"/></svg>';
+      // Doink — clown
+      if(id==='doink') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="6" y="0" width="4" height="5" fill="#e74c3c"/><rect x="22" y="0" width="4" height="5" fill="#e74c3c"/>'+
+        '<rect x="8" y="2" width="16" height="5" fill="#27ae60"/><rect x="10" y="6" width="12" height="9" fill="#f5cba7"/>'+
+        '<circle cx="13" cy="9" r="2" fill="#111"/><circle cx="19" cy="9" r="2" fill="#111"/>'+
+        '<circle cx="16" cy="13" r="2" fill="#e74c3c"/>'+
+        '<rect x="8" y="15" width="16" height="11" fill="#27ae60"/><rect x="10" y="17" width="12" height="3" fill="#f1c40f"/>'+
+        '<rect x="4" y="16" width="4" height="9" fill="#f5cba7"/><rect x="24" y="16" width="4" height="9" fill="#f5cba7"/>'+
+        '<rect x="10" y="26" width="5" height="10" fill="#f1c40f"/><rect x="17" y="26" width="5" height="10" fill="#f1c40f"/>'+
+        '<rect x="8" y="36" width="7" height="4" fill="#e74c3c"/><rect x="17" y="36" width="7" height="4" fill="#e74c3c"/></svg>';
+      // Dino Bravo
+      if(id==='dino') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="10" y="2" width="12" height="10" fill="#f5cba7"/><rect x="8" y="0" width="16" height="4" fill="#5d4037"/>'+
+        '<rect x="12" y="5" width="2" height="2" fill="#111"/><rect x="18" y="5" width="2" height="2" fill="#111"/>'+
+        '<rect x="7" y="12" width="18" height="13" fill="#2980b9"/>'+
+        '<rect x="3" y="14" width="5" height="11" fill="#f5cba7"/><rect x="24" y="14" width="5" height="11" fill="#f5cba7"/>'+
+        '<rect x="10" y="25" width="5" height="11" fill="#1a252f"/><rect x="17" y="25" width="5" height="11" fill="#1a252f"/>'+
+        '<rect x="8" y="36" width="7" height="4" fill="#111"/><rect x="17" y="36" width="7" height="4" fill="#111"/></svg>';
+      // Akeem
+      if(id==='akeem') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="10" y="2" width="12" height="10" fill="#8d6e63"/><rect x="8" y="0" width="16" height="4" fill="#1a1a1a"/>'+
+        '<rect x="12" y="5" width="2" height="2" fill="#111"/><rect x="18" y="5" width="2" height="2" fill="#111"/>'+
+        '<rect x="6" y="12" width="20" height="13" fill="#f39c12"/>'+
+        '<rect x="2" y="14" width="5" height="11" fill="#8d6e63"/><rect x="25" y="14" width="5" height="11" fill="#8d6e63"/>'+
+        '<rect x="10" y="25" width="5" height="11" fill="#1a252f"/><rect x="17" y="25" width="5" height="11" fill="#1a252f"/>'+
+        '<rect x="8" y="36" width="7" height="4" fill="#111"/><rect x="17" y="36" width="7" height="4" fill="#111"/></svg>';
+      // Eddie Guerrero
+      if(id==='eddie') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="10" y="2" width="12" height="10" fill="#d4a574"/><rect x="8" y="0" width="16" height="4" fill="#1a1a1a"/>'+
+        '<rect x="12" y="5" width="2" height="2" fill="#111"/><rect x="18" y="5" width="2" height="2" fill="#111"/>'+
+        '<rect x="8" y="12" width="16" height="12" fill="#c0392b"/><rect x="12" y="16" width="8" height="2" fill="#f1c40f"/>'+
+        '<rect x="4" y="14" width="4" height="10" fill="#d4a574"/><rect x="24" y="14" width="4" height="10" fill="#d4a574"/>'+
+        '<rect x="10" y="24" width="5" height="12" fill="#1a1a1a"/><rect x="17" y="24" width="5" height="12" fill="#1a1a1a"/>'+
+        '<rect x="8" y="36" width="7" height="4" fill="#111"/><rect x="17" y="36" width="7" height="4" fill="#111"/></svg>';
+      // Kane — mask, red & black
+      if(id==='kane') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="9" y="1" width="14" height="12" fill="#c0392b"/>'+
+        '<rect x="11" y="5" width="3" height="3" fill="#f1c40f"/><rect x="18" y="5" width="3" height="3" fill="#f1c40f"/>'+
+        '<rect x="13" y="10" width="6" height="2" fill="#1a1a1a"/>'+
+        '<rect x="6" y="13" width="20" height="13" fill="#1a1a1a"/><rect x="10" y="16" width="12" height="3" fill="#c0392b"/>'+
+        '<rect x="2" y="15" width="5" height="11" fill="#c0392b"/><rect x="25" y="15" width="5" height="11" fill="#c0392b"/>'+
+        '<rect x="10" y="26" width="5" height="10" fill="#1a1a1a"/><rect x="17" y="26" width="5" height="10" fill="#1a1a1a"/>'+
+        '<rect x="8" y="36" width="7" height="4" fill="#c0392b"/><rect x="17" y="36" width="7" height="4" fill="#c0392b"/></svg>';
+      // Triple H
+      if(id==='hhh') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="10" y="2" width="12" height="10" fill="#f5cba7"/><rect x="8" y="0" width="16" height="4" fill="#5d4037"/>'+
+        '<rect x="12" y="5" width="2" height="2" fill="#111"/><rect x="18" y="5" width="2" height="2" fill="#111"/>'+
+        '<rect x="7" y="12" width="18" height="13" fill="#1a1a1a"/>'+
+        '<rect x="3" y="14" width="5" height="12" fill="#f5cba7"/><rect x="24" y="14" width="5" height="12" fill="#f5cba7"/>'+
+        '<rect x="10" y="25" width="5" height="11" fill="#1a1a1a"/><rect x="17" y="25" width="5" height="11" fill="#1a1a1a"/>'+
+        '<rect x="8" y="36" width="7" height="4" fill="#111"/><rect x="17" y="36" width="7" height="4" fill="#111"/>'+
+        '<rect x="12" y="18" width="8" height="2" fill="#f1c40f"/></svg>';
+      // Goldberg — bald, white trunks
+      if(id==='goldberg') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="10" y="2" width="12" height="11" fill="#f5cba7"/>'+
+        '<rect x="12" y="5" width="2" height="2" fill="#111"/><rect x="18" y="5" width="2" height="2" fill="#111"/>'+
+        '<rect x="5" y="13" width="22" height="14" fill="#f5cba7"/>'+
+        '<rect x="1" y="15" width="5" height="13" fill="#f5cba7"/><rect x="26" y="15" width="5" height="13" fill="#f5cba7"/>'+
+        '<rect x="9" y="27" width="6" height="9" fill="#ecf0f1"/><rect x="17" y="27" width="6" height="9" fill="#ecf0f1"/>'+
+        '<rect x="7" y="36" width="8" height="4" fill="#111"/><rect x="17" y="36" width="8" height="4" fill="#111"/>'+
+        '<rect x="12" y="20" width="8" height="2" fill="#1a1a1a"/></svg>';
+      // Undertaker — tall, dark, hat silhouette
+      if(id==='taker') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="6" y="0" width="20" height="3" fill="#1a1a1a"/><rect x="10" y="2" width="12" height="11" fill="#f5cba7"/>'+
+        '<rect x="9" y="1" width="14" height="3" fill="#1a1a1a"/>'+
+        '<rect x="12" y="6" width="2" height="2" fill="#111"/><rect x="18" y="6" width="2" height="2" fill="#111"/>'+
+        '<rect x="6" y="13" width="20" height="14" fill="#1a1a1a"/>'+
+        '<rect x="2" y="15" width="5" height="12" fill="#f5cba7"/><rect x="25" y="15" width="5" height="12" fill="#f5cba7"/>'+
+        '<rect x="10" y="27" width="5" height="11" fill="#1a1a1a"/><rect x="17" y="27" width="5" height="11" fill="#1a1a1a"/>'+
+        '<rect x="8" y="38" width="7" height="4" fill="#111"/><rect x="17" y="38" width="7" height="4" fill="#111"/>'+
+        '<rect x="12" y="18" width="8" height="2" fill="#7f8c8d"/></svg>';
+      // Barnaby default
+      return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="6" y="0" width="4" height="4" fill="#c47a3a"/><rect x="10" y="0" width="4" height="3" fill="#d4894a"/><rect x="14" y="0" width="4" height="4" fill="#c47a3a"/><rect x="18" y="0" width="4" height="3" fill="#d4894a"/><rect x="22" y="0" width="4" height="4" fill="#c47a3a"/>'+
+        '<rect x="8" y="2" width="16" height="6" fill="#c47a3a"/><rect x="9" y="6" width="14" height="12" fill="#f5cba7"/>'+
+        '<rect x="12" y="10" width="2" height="2" fill="#2c3e50"/><rect x="18" y="10" width="2" height="2" fill="#2c3e50"/>'+
+        '<rect x="13" y="14" width="6" height="2" fill="#c0392b"/>'+
+        '<rect x="7" y="18" width="18" height="12" fill="#2c3e50"/><rect x="10" y="20" width="12" height="3" fill="#c0392b"/>'+
+        '<rect x="3" y="19" width="4" height="10" fill="#f5cba7"/><rect x="25" y="19" width="4" height="10" fill="#f5cba7"/>'+
+        '<rect x="10" y="30" width="5" height="8" fill="#1a1a1a"/><rect x="17" y="30" width="5" height="8" fill="#1a1a1a"/>'+
+        '<rect x="8" y="38" width="7" height="3" fill="#c0392b"/><rect x="17" y="38" width="7" height="3" fill="#c0392b"/></svg>';
+    }
+
+    function pixPlayer(){
+      try{
+        if(!state.charId || state.charId==='wimp' || (typeof isCharUnlocked==='function' && !isCharUnlocked(state.charId))){
+          return pixWimp(lookLevel());
+        }
+        return pixLegend(state.charId) || pixWimp(lookLevel());
+      }catch(e){
+        console.warn('pixPlayer',e);
+        return pixWimp(0);
+      }
+    }
+    function pixCreature(id){
+      const S='shape-rendering="crispEdges"';
+      // Actual silly creatures
+      if(id==='nugget') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<ellipse cx="16" cy="22" rx="10" ry="9" fill="#f5b041"/>'+
+        '<ellipse cx="16" cy="12" rx="7" ry="6" fill="#f5b041"/>'+
+        '<polygon points="22,12 30,10 22,14" fill="#e67e22"/>'+
+        '<rect x="13" y="10" width="2" height="2" fill="#111"/><rect x="18" y="10" width="2" height="2" fill="#111"/>'+
+        '<rect x="12" y="30" width="3" height="6" fill="#e67e22"/><rect x="18" y="30" width="3" height="6" fill="#e67e22"/>'+
+        '<rect x="8" y="16" width="4" height="3" fill="#f5b041"/><rect x="20" y="16" width="4" height="3" fill="#f5b041"/>'+
+        '<path d="M10 8 Q12 2 14 8" stroke="#c0392b" stroke-width="2" fill="none"/>'+
+        '</svg>';
+      if(id==='robot') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="8" y="6" width="16" height="12" fill="#85929e" rx="1"/>'+
+        '<rect x="11" y="9" width="4" height="4" fill="#5dade2"/><rect x="17" y="9" width="4" height="4" fill="#5dade2"/>'+
+        '<rect x="13" y="16" width="6" height="2" fill="#e74c3c"/>'+
+        '<rect x="6" y="18" width="20" height="14" fill="#5d6d7e"/>'+
+        '<rect x="2" y="20" width="5" height="8" fill="#85929e"/><rect x="25" y="20" width="5" height="8" fill="#85929e"/>'+
+        '<rect x="10" y="32" width="5" height="6" fill="#34495e"/><rect x="17" y="32" width="5" height="6" fill="#34495e"/>'+
+        '<rect x="14" y="2" width="4" height="5" fill="#bdc3c7"/><circle cx="16" cy="2" r="2" fill="#e74c3c"/>'+
+        '</svg>';
+      if(id==='blob') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<ellipse cx="16" cy="26" rx="13" ry="11" fill="#58d68d"/>'+
+        '<ellipse cx="16" cy="20" rx="11" ry="9" fill="#7dcea0"/>'+
+        '<circle cx="12" cy="18" r="3" fill="#111"/><circle cx="20" cy="18" r="3" fill="#111"/>'+
+        '<circle cx="13" cy="17" r="1" fill="#fff"/><circle cx="21" cy="17" r="1" fill="#fff"/>'+
+        '<ellipse cx="16" cy="24" rx="4" ry="2" fill="#1e8449"/>'+
+        '<circle cx="8" cy="28" r="3" fill="#58d68d"/><circle cx="24" cy="30" r="2.5" fill="#58d68d"/>'+
+        '</svg>';
+      if(id==='sock') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<path d="M12 6 h8 v18 c0 0 8 4 8 10 c0 4 -4 6 -8 6 h-8 c-4 0 -6 -2 -6 -6 c0 -6 6 -8 6 -10 z" fill="#5dade2"/>'+
+        '<rect x="12" y="6" width="8" height="4" fill="#e74c3c"/>'+
+        '<rect x="12" y="12" width="8" height="2" fill="#fff"/><rect x="12" y="16" width="8" height="2" fill="#fff"/>'+
+        '<circle cx="14" cy="28" r="2" fill="#111"/><circle cx="20" cy="28" r="2" fill="#111"/>'+
+        '<path d="M14 32 Q17 35 20 32" stroke="#c0392b" stroke-width="1.5" fill="none"/>'+
+        '</svg>';
+      if(id==='toaster') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="6" y="14" width="20" height="18" fill="#bdc3c7" rx="2"/>'+
+        '<rect x="8" y="8" width="6" height="8" fill="#f5cba7"/><rect x="18" y="8" width="6" height="8" fill="#f5cba7"/>'+
+        '<rect x="9" y="6" width="4" height="3" fill="#e67e22"/><rect x="19" y="6" width="4" height="3" fill="#e67e22"/>'+
+        '<circle cx="12" cy="22" r="2" fill="#e74c3c"/><circle cx="20" cy="22" r="2" fill="#27ae60"/>'+
+        '<rect x="10" y="28" width="12" height="2" fill="#7f8c8d"/>'+
+        '<rect x="4" y="18" width="3" height="6" fill="#95a5a6"/><rect x="25" y="18" width="3" height="6" fill="#95a5a6"/>'+
+        '</svg>';
+      if(id==='pickle') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<ellipse cx="16" cy="22" rx="8" ry="14" fill="#27ae60"/>'+
+        '<ellipse cx="16" cy="22" rx="6" ry="12" fill="#2ecc71"/>'+
+        '<circle cx="13" cy="16" r="2" fill="#111"/><circle cx="19" cy="16" r="2" fill="#111"/>'+
+        '<path d="M13 20 Q16 23 19 20" stroke="#1e8449" stroke-width="1.5" fill="none"/>'+
+        '<rect x="11" y="10" width="2" height="2" fill="#1e8449"/><rect x="19" y="12" width="2" height="2" fill="#1e8449"/>'+
+        '<rect x="12" y="28" width="2" height="2" fill="#1e8449"/><rect x="18" y="26" width="2" height="2" fill="#1e8449"/>'+
+        '</svg>';
+      if(id==='cloud') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<ellipse cx="16" cy="20" rx="12" ry="8" fill="#ecf0f1"/>'+
+        '<ellipse cx="10" cy="18" rx="7" ry="6" fill="#d5dbdb"/>'+
+        '<ellipse cx="22" cy="18" rx="7" ry="6" fill="#d5dbdb"/>'+
+        '<ellipse cx="16" cy="14" rx="8" ry="6" fill="#f5f6f5"/>'+
+        '<rect x="12" y="16" width="2" height="3" fill="#111"/><rect x="18" y="16" width="2" height="3" fill="#111"/>'+
+        '<path d="M13 21 Q16 19 19 21" stroke="#7f8c8d" stroke-width="1.5" fill="none"/>'+
+        '<path d="M14 28 L12 36 M18 28 L20 36" stroke="#5dade2" stroke-width="2"/>'+
+        '</svg>';
+      if(id==='banana') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<path d="M10 8 Q6 20 10 34 Q16 38 22 32 Q26 20 20 8 Q16 4 10 8" fill="#f1c40f"/>'+
+        '<path d="M12 10 Q10 20 12 30 Q16 34 20 28 Q22 18 18 10" fill="#f9e79f"/>'+
+        '<rect x="14" y="14" width="2" height="2" fill="#111"/><rect x="18" y="14" width="2" height="2" fill="#111"/>'+
+        '<path d="M14 19 Q16 21 18 19" stroke="#111" stroke-width="1" fill="none"/>'+
+        '<rect x="15" y="4" width="3" height="5" fill="#27ae60"/>'+
+        '</svg>';
+
+      // 🎃 Halloween specials
+      if(id==='pumpkin') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<ellipse cx="16" cy="20" rx="12" ry="11" fill="#ff6b35"/>'+
+        '<ellipse cx="16" cy="18" rx="10" ry="9" fill="#e67e22"/>'+
+        '<polygon points="12,14 14,18 10,18" fill="#111"/><polygon points="18,14 22,18 16,18" fill="#111"/>'+
+        '<path d="M12 24 Q16 28 20 24" stroke="#111" stroke-width="2" fill="none"/>'+
+        '<rect x="15" y="8" width="2" height="6" fill="#27ae60"/>'+
+        '<rect x="8" y="30" width="5" height="8" fill="#e67e22"/><rect x="19" y="30" width="5" height="8" fill="#e67e22"/>'+
+        '</svg>';
+      if(id==='ghost') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<ellipse cx="16" cy="22" rx="11" ry="14" fill="#ecf0f1" opacity="0.85"/>'+
+        '<circle cx="12" cy="18" r="2.5" fill="#111"/><circle cx="20" cy="18" r="2.5" fill="#111"/>'+
+        '<path d="M12 26 Q16 22 20 26" stroke="#111" stroke-width="1.5" fill="none"/>'+
+        '<path d="M8 32 Q10 36 12 32 Q14 28 16 32 Q18 36 20 32 Q22 28 24 32" stroke="#bdc3c7" fill="none"/>'+
+        '</svg>';
+      if(id==='bat') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<ellipse cx="16" cy="20" rx="6" ry="5" fill="#2c3e50"/>'+
+        '<path d="M4 18 Q10 8 16 16 Q22 8 28 18 Q22 22 16 18 Q10 22 4 18" fill="#34495e"/>'+
+        '<circle cx="13" cy="19" r="1.5" fill="#e74c3c"/><circle cx="19" cy="19" r="1.5" fill="#e74c3c"/>'+
+        '<path d="M14 22 L16 26 L18 22" fill="#2c3e50"/>'+
+        '</svg>';
+      if(id==='skeleton') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<circle cx="16" cy="10" r="6" fill="#ecf0f1"/><rect x="14" y="8" width="2" height="2" fill="#111"/><rect x="18" y="8" width="2" height="2" fill="#111"/>'+
+        '<rect x="10" y="16" width="12" height="10" fill="#ecf0f1"/>'+
+        '<rect x="12" y="18" width="2" height="2" fill="#111"/><rect x="18" y="18" width="2" height="2" fill="#111"/>'+
+        '<rect x="8" y="26" width="4" height="10" fill="#ecf0f1"/><rect x="20" y="26" width="4" height="10" fill="#ecf0f1"/>'+
+        '</svg>';
+      if(id==='zombie') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="10" y="4" width="12" height="10" fill="#7dcea0"/>'+
+        '<rect x="12" y="7" width="2" height="2" fill="#111"/><rect x="18" y="7" width="2" height="2" fill="#111"/>'+
+        '<path d="M13 12 Q16 10 19 12" stroke="#c0392b" stroke-width="1"/>'+
+        '<rect x="8" y="14" width="16" height="12" fill="#5d6d7e"/>'+
+        '<rect x="10" y="26" width="5" height="10" fill="#34495e"/><rect x="17" y="26" width="5" height="10" fill="#34495e"/>'+
+        '</svg>';
+      // 🎄 Christmas specials
+      if(id==='santa') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<ellipse cx="16" cy="12" rx="8" ry="6" fill="#f5cba7"/>'+
+        '<rect x="10" y="4" width="12" height="6" fill="#c0392b"/>'+
+        '<rect x="14" y="0" width="4" height="4" fill="#fff"/>'+
+        '<rect x="12" y="8" width="2" height="2" fill="#111"/><rect x="18" y="8" width="2" height="2" fill="#111"/>'+
+        '<path d="M12 14 Q16 18 20 14" stroke="#c0392b" stroke-width="2" fill="none"/>'+
+        '<rect x="6" y="18" width="20" height="14" fill="#c0392b"/>'+
+        '<rect x="10" y="32" width="5" height="8" fill="#2c3e50"/><rect x="17" y="32" width="5" height="8" fill="#2c3e50"/>'+
+        '<rect x="8" y="16" width="16" height="3" fill="#fff"/>'+
+        '</svg>';
+      if(id==='elf') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<polygon points="16,2 10,12 22,12" fill="#27ae60"/>'+
+        '<ellipse cx="16" cy="16" rx="7" ry="6" fill="#f5cba7"/>'+
+        '<rect x="13" y="14" width="2" height="2" fill="#111"/><rect x="17" y="14" width="2" height="2" fill="#111"/>'+
+        '<rect x="8" y="22" width="16" height="12" fill="#27ae60"/>'+
+        '<rect x="10" y="34" width="4" height="6" fill="#f1c40f"/><rect x="18" y="34" width="4" height="6" fill="#f1c40f"/>'+
+        '</svg>';
+      if(id==='reindeer') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<ellipse cx="16" cy="18" rx="8" ry="7" fill="#8B4513"/>'+
+        '<polygon points="10,10 6,2 12,8" fill="#8B4513"/><polygon points="22,10 26,2 20,8" fill="#8B4513"/>'+
+        '<circle cx="13" cy="16" r="2" fill="#111"/><circle cx="19" cy="16" r="2" fill="#111"/>'+
+        '<ellipse cx="16" cy="28" rx="10" ry="8" fill="#a0522d"/>'+
+        '<rect x="10" y="34" width="4" height="6" fill="#5d4037"/><rect x="18" y="34" width="4" height="6" fill="#5d4037"/>'+
+        '</svg>';
+      if(id==='snowman') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<circle cx="16" cy="28" r="10" fill="#ecf0f1"/>'+
+        '<circle cx="16" cy="16" r="7" fill="#ecf0f1"/>'+
+        '<circle cx="13" cy="15" r="1.5" fill="#111"/><circle cx="19" cy="15" r="1.5" fill="#111"/>'+
+        '<polygon points="16,16 22,18 16,20" fill="#e67e22"/>'+
+        '<rect x="14" y="8" width="4" height="4" fill="#c0392b"/>'+
+        '<rect x="10" y="24" width="2" height="2" fill="#111"/><rect x="16" y="26" width="2" height="2" fill="#111"/>'+
+        '</svg>';
+      if(id==='gingerbread') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="8" y="6" width="16" height="22" rx="4" fill="#d35400"/>'+
+        '<circle cx="13" cy="12" r="2" fill="#fff"/><circle cx="19" cy="12" r="2" fill="#fff"/>'+
+        '<path d="M12 18 Q16 22 20 18" stroke="#fff" stroke-width="2" fill="none"/>'+
+        '<rect x="6" y="14" width="4" height="8" fill="#d35400"/><rect x="22" y="14" width="4" height="8" fill="#d35400"/>'+
+        '<rect x="10" y="28" width="5" height="8" fill="#d35400"/><rect x="17" y="28" width="5" height="8" fill="#d35400"/>'+
+        '</svg>';
+      if(id==='present') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="6" y="12" width="20" height="18" fill="#c0392b"/>'+
+        '<rect x="14" y="12" width="4" height="18" fill="#f1c40f"/>'+
+        '<rect x="6" y="18" width="20" height="4" fill="#f1c40f"/>'+
+        '<polygon points="16,6 12,12 20,12" fill="#f1c40f"/>'+
+        '<circle cx="12" cy="20" r="1.5" fill="#fff"/><circle cx="20" cy="22" r="1.5" fill="#fff"/>'+
+        '</svg>';
+      if(id==='grinch') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<ellipse cx="16" cy="14" rx="8" ry="7" fill="#27ae60"/>'+
+        '<rect x="10" y="8" width="12" height="4" fill="#c0392b"/>'+
+        '<circle cx="12" cy="13" r="2" fill="#f1c40f"/><circle cx="20" cy="13" r="2" fill="#f1c40f"/>'+
+        '<path d="M12 18 Q16 22 20 18" stroke="#c0392b" stroke-width="2" fill="none"/>'+
+        '<rect x="8" y="20" width="16" height="14" fill="#1e8449"/>'+
+        '<rect x="10" y="34" width="5" height="6" fill="#2c3e50"/><rect x="17" y="34" width="5" height="6" fill="#2c3e50"/>'+
+        '</svg>';
+      if(id==='nutcracker') return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+        '<rect x="10" y="4" width="12" height="10" fill="#f5cba7"/>'+
+        '<rect x="12" y="6" width="2" height="2" fill="#111"/><rect x="18" y="6" width="2" height="2" fill="#111"/>'+
+        '<rect x="8" y="14" width="16" height="12" fill="#c0392b"/>'+
+        '<rect x="6" y="16" width="4" height="8" fill="#f1c40f"/><rect x="22" y="16" width="4" height="8" fill="#f1c40f"/>'+
+        '<rect x="10" y="26" width="5" height="10" fill="#2c3e50"/><rect x="17" y="26" width="5" height="10" fill="#2c3e50"/>'+
+        '<rect x="14" y="10" width="4" height="2" fill="#fff"/>'+
+        '</svg>';
+
+            // local human-ish goofs still simple but colorful
+      const colors={bobby:'#85c1e9',timmy:'#f9e79f',karen:'#d7bde2',steve:'#f5b7b1',pete:'#a9cce3'};
+      if(colors[id]){
+        const c=colors[id];
+        return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" '+S+'>'+
+          '<rect x="10" y="4" width="12" height="10" fill="#f5cba7"/><rect x="8" y="2" width="16" height="4" fill="#5d4037"/>'+
+          '<rect x="12" y="7" width="2" height="2" fill="#111"/><rect x="18" y="7" width="2" height="2" fill="#111"/>'+
+          '<rect x="8" y="14" width="16" height="12" fill="'+c+'"/>'+
+          '<rect x="4" y="16" width="4" height="8" fill="#f5cba7"/><rect x="24" y="16" width="4" height="8" fill="#f5cba7"/>'+
+          '<rect x="10" y="26" width="5" height="10" fill="#5d6d7e"/><rect x="17" y="26" width="5" height="10" fill="#5d6d7e"/>'+
+          '<rect x="8" y="36" width="7" height="4" fill="#111"/><rect x="17" y="36" width="7" height="4" fill="#111"/></svg>';
+      }
+      return null;
+    }
+
+    function pixEnemy(id){
+      try{
+        const creature=pixCreature(id);
+        if(creature) return creature;
+        const leg=pixLegend(id);
+        if(leg) return leg;
+      }catch(e){ console.warn('pixEnemy',id,e); }
+      // fallback so the ring never looks empty
+      return '<svg viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect x="10" y="4" width="12" height="10" fill="#f5cba7"/><rect x="8" y="14" width="16" height="12" fill="#e74c3c"/><rect x="10" y="26" width="5" height="10" fill="#2c3e50"/><rect x="17" y="26" width="5" height="10" fill="#2c3e50"/></svg>';
+    }
+
+    // ===== EVIL MUSIC (Web Audio) =====
+    let audioCtx=null, evilNodes=[];
+    function startEvilMusic(){
+      stopEvilMusic();
+      try{
+        audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+        const now=audioCtx.currentTime;
+        // dissonant low drones
+        [55, 58.27, 82.41].forEach((freq,i)=>{
+          const osc=audioCtx.createOscillator();
+          const gain=audioCtx.createGain();
+          osc.type=i===2?'sawtooth':'square';
+          osc.frequency.value=freq;
+          gain.gain.value=0.04;
+          osc.connect(gain);gain.connect(audioCtx.destination);
+          osc.start(now);
+          evilNodes.push({osc,gain});
+        });
+        // slow pulse
+        const lfo=audioCtx.createOscillator();
+        const lfoGain=audioCtx.createGain();
+        lfo.frequency.value=1.5;
+        lfoGain.gain.value=0.025;
+        lfo.connect(lfoGain);
+        // subtle noise-ish high dissonance
+        const osc2=audioCtx.createOscillator();
+        const g2=audioCtx.createGain();
+        osc2.type='triangle';
+        osc2.frequency.value=220;
+        g2.gain.value=0.015;
+        osc2.connect(g2);g2.connect(audioCtx.destination);
+        osc2.start(now);
+        evilNodes.push({osc:osc2,gain:g2});
+        lfo.start(now);
+        evilNodes.push({osc:lfo,gain:lfoGain});
+      }catch(e){}
+    }
+    function stopEvilMusic(){
+      evilNodes.forEach(n=>{try{n.osc.stop();n.osc.disconnect();n.gain.disconnect()}catch(e){}});
+      evilNodes=[];
+    }
+
+    // ===== RECKY =====
+    function initRecky(){
+      const el=document.getElementById('reckyCat');
+      if(el) el.innerHTML=pixRecky();
+    }
+    function reckyTip(){
+      const t=RECKY_TIPS[Math.floor(Math.random()*RECKY_TIPS.length)];
+      document.getElementById('reckyText').textContent=t;
+    }
+    function reckyGift(){
+      const now=Date.now();
+      if(state.lastGift && now-state.lastGift < 60000){
+        document.getElementById('reckyText').textContent="Easy, champ — gifts every minute. Try a tip while you wait!";
+        return;
+      }
+      state.lastGift=now;
+      if(Math.random()<0.55){
+        const amt=8+Math.floor(Math.random()*18);
+        earn(amt);
+        document.getElementById('reckyText').textContent="🎁 Recky brought you "+amt+" Poggers! Spend them wisely.";
+      } else {
+        state.tempBoost=Math.min(3,(state.tempBoost||0)+1);
+        document.getElementById('reckyText').textContent="✨ Temporary boost! Next match deals extra damage ("+state.tempBoost+" stack).";
+      }
+      save(); updateTop();
+    }
+
+    // ===== UI =====
+    function show(id){
+      stopEvilMusic();
+      document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+      const btn=document.querySelector('[data-s="'+id+'"]');
+      if(btn) btn.classList.add('active');
+      if(id==='home'||id==='mymoves') renderStats();
+      if(id==='chars') renderChars();
+      if(id==='shop'){renderShop();renderGear()}
+      if(id==='mymoves') renderMyMoves();
+      if(id==='career'){renderCareer(); if(state.hasTicket && !state.wrestlerName) setTimeout(promptWrestlerName,200);}
+      if(id==='train') startTrainFlow();
+      if(id==='match') showPracticeSelect();
+      updateTop();
+    }
+    document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
+
+    function updateTop(){
+      document.getElementById('pogDisplay').textContent=state.poggers;
+      let rank=RANKS[Math.min(state.rankIdx,RANKS.length-1)];
+      if(state.beatBarnaby) rank='Legend';
+      else if(state.hasTicket) rank=RANKS[Math.min(Math.max(state.rankIdx,2),RANKS.length-1)];
+      document.getElementById('rankDisplay').textContent=rank;
+      document.getElementById('beltDisplay').innerHTML=state.belts.length?state.belts.map(b=>'<span class="belt">'+b+'</span>').join(''):'';
+    }
+
+    function getDisplayName(){
+      if(state.charId!=='wimp' && isCharUnlocked(state.charId)){
+        const leg=allPlayableChars().find(c=>c.id===state.charId);
+        return leg ? leg.name : 'Wrestler';
+      }
+      if(state.wrestlerName && state.hasTicket) return state.wrestlerName;
+      return 'Lil Wimp';
+    }
+
+    function promptWrestlerName(){
+      if(!state.hasTicket) return;
+      if(state.wrestlerName) return;
+      const n = prompt('You made it to the Main Circuit!\n\nWhat is your wrestler name?','');
+      if(n && n.trim()){
+        state.wrestlerName = n.trim().slice(0,20);
+        save();
+        renderStats();
+      }
+    }
+
+    function renderStats(){
+      const s=state.stats;
+      const html='<h3>Stats</h3>'+
+        '<div class="stat-row"><span class="stat-label">Strength</span><div class="stat-bar"><div class="stat-fill str" style="width:'+Math.min(s.str*3.5,100)+'%"></div></div><span class="stat-val">'+s.str+'</span></div>'+
+        '<div class="stat-row"><span class="stat-label">Speed</span><div class="stat-bar"><div class="stat-fill spd" style="width:'+Math.min(s.spd*3.5,100)+'%"></div></div><span class="stat-val">'+s.spd+'</span></div>'+
+        '<div class="stat-row"><span class="stat-label">Technique</span><div class="stat-bar"><div class="stat-fill tec" style="width:'+Math.min(s.tec*3.5,100)+'%"></div></div><span class="stat-val">'+s.tec+'</span></div>'+
+        '<div class="stat-row"><span class="stat-label">Stamina</span><div class="stat-bar"><div class="stat-fill sta" style="width:'+Math.min(s.sta*3.5,100)+'%"></div></div><span class="stat-val">'+s.sta+'</span></div>'+
+        '<div class="stat-row"><span class="stat-label">Charisma</span><div class="stat-bar"><div class="stat-fill cha" style="width:'+Math.min(s.cha*3.5,100)+'%"></div></div><span class="stat-val">'+s.cha+'</span></div>';
+      document.getElementById('statsPanel').innerHTML=html;
+      const p2=document.getElementById('statsPanel2');
+      if(p2) p2.innerHTML=html;
+      document.getElementById('homePlayer').innerHTML=pixPlayer();
+      document.getElementById('homeName').textContent=getDisplayName();
+      const boostEl=document.getElementById('boostBadge');
+      if(boostEl) boostEl.remove();
+      if(state.tempBoost>0){
+        const b=document.createElement('span');
+        b.id='boostBadge'; b.className='temp-boost';
+        b.textContent='⚡ Boost x'+state.tempBoost;
+        document.getElementById('homeName').appendChild(b);
+      }
+      const lvl=lookLevel();
+      const lb=LOOK_NAMES[lvl]||'Skinny Wimp';
+      const cls=lvl>=4?'champ':lvl>=2?'pro':'wimp';
+      document.getElementById('lookBadge').innerHTML='<span class="look-badge '+cls+'">'+lb+'</span>';
+      const lb2=document.getElementById('lookBadge2');
+      if(lb2) lb2.innerHTML='<span class="look-badge '+cls+'">'+lb+'</span>';
+    }
+
+    function allCircuitsComplete(){
+      return state.beatBarnaby && state.legendsCleared.length >= LEGENDS_TERR.length;
+    }
+
+    function isCharUnlocked(id){
+      return id==='wimp' || (state.unlockedChars||[]).includes(id);
+    }
+
+    function allPlayableChars(){
+      return LEGENDS.concat(EXTRA_PLAYABLE);
+    }
+
+    function renderChars(){
+      const grid=document.getElementById('charGrid');
+      grid.innerHTML='';
+      const done=allCircuitsComplete();
+      document.getElementById('charHint').textContent=done
+        ? 'All circuits cleared! Spend Poggers to unlock classic wrestlers.'
+        : 'Clear every circuit (including Undertaker) to unlock classics with Poggers.';
+
+      // Always show Lil Wimp / named wrestler
+      const wimpCard=document.createElement('div');
+      wimpCard.className='char-card'+(state.charId==='wimp'?' selected':'');
+      wimpCard.innerHTML='<div class="pix">'+pixWimp(lookLevel())+'</div><h4>'+(state.wrestlerName&&state.hasTicket?state.wrestlerName:'Lil Wimp')+'</h4>';
+      wimpCard.onclick=()=>{state.charId='wimp';save();renderChars();renderStats()};
+      grid.appendChild(wimpCard);
+
+      allPlayableChars().forEach(c=>{
+        const unlocked=isCharUnlocked(c.id);
+        const card=document.createElement('div');
+        card.className='char-card'+(state.charId===c.id?' selected':'')+((!unlocked)?' locked':'');
+        let sub='';
+        if(!done){
+          sub='<div class="lock">🔒 Clear all circuits</div>';
+        } else if(!unlocked){
+          sub='<div class="lock">🟣 '+c.unlockCost+' Poggers</div>';
+        } else {
+          sub='<div class="lock" style="color:#1e8449">✓ Unlocked</div>';
+        }
+        card.innerHTML='<div class="pix">'+pixLegend(c.id)+'</div><h4>'+c.short+'</h4>'+sub;
+        if(done && !unlocked){
+          card.onclick=()=>buyCharacter(c.id);
+          card.style.cursor='pointer';
+          card.classList.remove('locked');
+        } else if(unlocked){
+          card.onclick=()=>{state.charId=c.id;save();renderChars();renderStats()};
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    function buyCharacter(id){
+      const c=allPlayableChars().find(x=>x.id===id);
+      if(!c || isCharUnlocked(id)) return;
+      if(!allCircuitsComplete()){
+        alert('Clear every circuit first — including The Undertaker!');
+        return;
+      }
+      if(state.poggers < c.unlockCost){
+        alert('Need '+c.unlockCost+' Poggers to unlock '+c.name+'.');
+        return;
+      }
+      state.poggers -= c.unlockCost;
+      if(!state.unlockedChars) state.unlockedChars=[];
+      state.unlockedChars.push(id);
+      state.charId=id;
+      save();
+      updateTop();
+      renderChars();
+      renderStats();
+      alert('🔓 '+c.name+' unlocked! Time to wrestle as them.');
+    }
+
+    // ===== ADVANCED TRAINING =====
+    let trainBonusSec=0, trainHits=0, reactTimer=null, reactActive=false, litBtn=-1;
+
+    function startTrainFlow(){
+      trainBonusSec=0; trainHits=0; reactActive=false;
+      if(reactTimer) clearInterval(reactTimer);
+      const box=document.getElementById('trainBox');
+      const q=TRIVIA[Math.floor(Math.random()*TRIVIA.length)];
+      box.innerHTML='<div class="trivia-q">🧠 Trivia (correct = +3 seconds!)<br><br>'+q.q+'</div><div class="trivia-opts" id="triviaOpts"></div>';
+      const opts=document.getElementById('triviaOpts');
+      q.opts.forEach((opt,i)=>{
+        const b=document.createElement('button');
+        b.className='trivia-btn';
+        b.textContent=opt;
+        b.onclick=()=>{
+          document.querySelectorAll('.trivia-btn').forEach(x=>x.onclick=null);
+          if(i===q.a){
+            b.classList.add('correct');
+            trainBonusSec=3;
+            setTimeout(()=>startReactionPhase(),700);
+          } else {
+            b.classList.add('wrong');
+            opts.children[q.a].classList.add('correct');
+            trainBonusSec=0;
+            setTimeout(()=>startReactionPhase(),900);
+          }
+        };
+        opts.appendChild(b);
+      });
+    }
+
+    function startReactionPhase(){
+      const box=document.getElementById('trainBox');
+      const totalTime=8+trainBonusSec;
+      let timeLeft=totalTime;
+      trainHits=0;
+      reactActive=true;
+      box.innerHTML=
+        '<div class="react-timer">⏱️ <span id="reactTime">'+timeLeft+'</span>s '+(trainBonusSec?'(+'+trainBonusSec+' bonus!)':'')+'</div>'+
+        '<p style="font-size:.9rem;margin-bottom:.4rem">Tap the button that lights up!</p>'+
+        '<div class="react-btns">'+
+          '<button class="react-btn" id="rb0" onclick="hitReact(0)">1</button>'+
+          '<button class="react-btn" id="rb1" onclick="hitReact(1)">2</button>'+
+          '<button class="react-btn" id="rb2" onclick="hitReact(2)">3</button>'+
+        '</div>'+
+        '<div class="train-score">Hits: <span id="reactHits">0</span></div>'+
+        '<p id="reactMsg" style="margin-top:.4rem;font-size:.88rem">Get ready...</p>';
+
+      lightRandom();
+      reactTimer=setInterval(()=>{
+        timeLeft--;
+        const t=document.getElementById('reactTime');
+        if(t) t.textContent=timeLeft;
+        if(timeLeft<=0){
+          clearInterval(reactTimer);
+          reactActive=false;
+          endReaction();
+        } else if(timeLeft%2===0) lightRandom();
+      },1000);
+    }
+
+    function lightRandom(){
+      document.querySelectorAll('.react-btn').forEach(b=>b.classList.remove('lit'));
+      litBtn=Math.floor(Math.random()*3);
+      const b=document.getElementById('rb'+litBtn);
+      if(b) b.classList.add('lit');
+    }
+
+    function hitReact(i){
+      if(!reactActive) return;
+      if(i===litBtn){
+        trainHits++;
+        document.getElementById('reactHits').textContent=trainHits;
+        // raise a random stat
+        const stats=['str','spd','tec','sta','cha'];
+        const pick=stats[Math.floor(Math.random()*stats.length)];
+        state.stats[pick]=Math.min(28,state.stats[pick]+1);
+        save();
+        document.getElementById('reactMsg').textContent='Nice! +'+pick.toUpperCase();
+        lightRandom();
+      } else {
+        document.getElementById('reactMsg').textContent='Wrong button!';
+      }
+    }
+
+    function endReaction(){
+      document.querySelectorAll('.react-btn').forEach(b=>b.classList.remove('lit'));
+      const bonus=Math.floor(trainHits*1.5)+Math.floor(state.stats.cha/3);
+      earn(Math.max(3,bonus));
+      const box=document.getElementById('trainBox');
+      box.innerHTML=
+        '<h3 style="font-family:Fredoka;color:var(--blue)">Session Complete!</h3>'+
+        '<p style="margin:.5rem 0">Hits: <strong>'+trainHits+'</strong></p>'+
+        '<p>+'+Math.max(3,bonus)+' Poggers earned</p>'+
+        '<button class="btn btn-gold" style="margin-top:.8rem" onclick="startTrainFlow()">Train Again</button>'+
+        '<button class="btn btn-purple" style="margin-top:.5rem;margin-left:6px" onclick="show(\'home\')">Done</button>';
+      renderStats();
+    }
+
+    // ===== CAREER =====
+    function renderCareer(){
+      const box=document.getElementById('careerContent');
+      let html='';
+
+      // LOCAL CIRCUIT
+      html+='<h3 style="font-family:Fredoka;color:var(--blue);text-align:center;margin-bottom:.4rem">🏠 Local Circuit <span class="phase-tag phase-local">Beginner</span></h3>';
+      html+='<p style="text-align:center;font-size:.88rem;margin-bottom:.5rem">Beat silly local wrestlers. Earn Poggers for a Main Circuit Ticket!</p>';
+      html+='<div class="territory-grid">';
+      LOCAL_OPPS.forEach((o,i)=>{
+        const cleared=state.localCleared.includes(o.id);
+        const unlocked=i===0||state.localCleared.includes(LOCAL_OPPS[i-1].id);
+        html+='<div class="territory'+(cleared?' cleared':'')+(!unlocked?' locked':'')+'" '+(unlocked&&!cleared?'onclick="startLocalMatch(\''+o.id+'\')"':'')+'>'+
+          '<div class="flag">'+o.flag+'</div><h3>'+o.short+'</h3>'+
+          '<div class="opp">'+o.name+'</div>'+
+          '<div style="font-size:.68rem;margin-top:3px">'+(cleared?'✅ Won':unlocked?'Fight!':'🔒')+'</div></div>';
+      });
+      html+='</div>';
+
+      // TICKET
+      const ticketCost=90;
+      if(!state.hasTicket){
+        html+='<div class="ticket-box">'+
+          '<h3>🎟️ Main Circuit Ticket</h3>'+
+          '<p style="font-size:.9rem;margin-bottom:.5rem">Cost: <strong>'+ticketCost+' Poggers</strong><br>You have: '+state.poggers+'</p>'+
+          '<button class="btn btn-gold" onclick="buyTicket()" '+(state.poggers<ticketCost?'disabled':'')+'>Buy Ticket</button>'+
+          '</div>';
+      } else {
+        html+='<div class="ticket-box owned"><h3>🎟️ Main Circuit – UNLOCKED!</h3><p>You can fight the real legends now.</p></div>';
+      }
+
+      // MAIN CIRCUIT
+      if(state.hasTicket){
+        html+='<h3 style="font-family:Fredoka;color:var(--blue);text-align:center;margin:1.1rem 0 .4rem">🌍 Main Circuit <span class="phase-tag phase-main">Pro</span></h3>';
+        html+='<div style="text-align:center;margin-bottom:.4rem" id="careerBelts"></div>';
+        html+='<div class="territory-grid">';
+        MAIN_TERR.forEach((t,i)=>{
+          const cleared=state.mainCleared.includes(t.id);
+          const unlocked=state.mainCleared.length>=t.req;
+          const opp=MAIN_OPPS.find(o=>o.id===t.opponent);
+          html+='<div class="territory'+(cleared?' cleared':'')+(!unlocked?' locked':'')+'" '+(unlocked&&!cleared?'onclick="startMainMatch(\''+t.opponent+'\',\''+t.id+'\')"':'')+'>'+
+            '<div class="flag">'+t.flag+'</div><h3>'+t.name+'</h3>'+
+            '<div class="opp">vs '+opp.short+(opp.boss?' 😈':'')+'</div>'+
+            '<div style="font-size:.68rem;margin-top:3px">'+(cleared?'✅ Cleared':unlocked?'Fight!':'🔒')+'</div></div>';
+        });
+        html+='</div>';
+      }
+
+      // LEGENDS CIRCUIT
+      if(state.beatBarnaby){
+        html+='<h3 style="font-family:Fredoka;color:#8e44ad;text-align:center;margin:1.2rem 0 .4rem">⭐ Legends Circuit <span class="phase-tag phase-legend">After Barnaby</span></h3>';
+        html+='<p style="text-align:center;font-size:.85rem;margin-bottom:.5rem">Doink → … → <strong>The Undertaker</strong></p>';
+        html+='<div class="territory-grid">';
+        LEGENDS_TERR.forEach(t=>{
+          const cleared=state.legendsCleared.includes(t.id);
+          const unlocked=state.legendsCleared.length>=t.req;
+          const opp=LEGENDS_OPPS.find(o=>o.id===t.opponent);
+          html+='<div class="territory'+(cleared?' cleared':'')+(!unlocked?' locked':'')+'" '+(unlocked&&!cleared?'onclick="startLegendsMatch(\''+t.opponent+'\',\''+t.id+'\')"':'')+'>'+
+            '<div class="flag">'+t.flag+'</div><h3>'+t.name+'</h3>'+
+            '<div class="opp">vs '+opp.short+(opp.boss?' ☠️':'')+'</div>'+
+            '<div style="font-size:.68rem;margin-top:3px">'+(cleared?'✅ Cleared':unlocked?'Fight!':'🔒')+'</div></div>';
+        });
+        html+='</div>';
+      } else {
+        html+='<p style="text-align:center;margin-top:1rem;font-size:.88rem;opacity:.75">⭐ Legends Circuit unlocks after you defeat Barnaby.</p>';
+      }
+
+      box.innerHTML=html;
+      if(state.hasTicket){
+        const beltsEl=document.getElementById('careerBelts');
+        if(beltsEl) beltsEl.innerHTML=state.belts.length
+          ? 'Belts: '+state.belts.map(b=>'<span class="belt">'+b+'</span>').join('')
+          : 'Win matches for belts!';
+      }
+    }
+
+    function startLegendsMatch(oppId,terrId){
+      const opp=LEGENDS_OPPS.find(o=>o.id===oppId);
+      const terr=LEGENDS_TERR.find(t=>t.id===terrId);
+      if(!opp||!terr) return;
+      match={
+        opp,
+        territory:terr,
+        isLocal:false,
+        isPractice:false,
+        isLegends:true,
+        pHP:90+state.stats.sta*5,
+        eHP:opp.hp,
+        pMax:90+state.stats.sta*5,
+        eMax:opp.hp,
+        energy: MAX_ENERGY + (state.gear.includes('energyband')?10:0),
+        energyMax: MAX_ENERGY + (state.gear.includes('energyband')?10:0),
+        over:false
+      };
+      beginMatchUI();
+    }
+
+    function buyTicket(){
+      const cost=90;
+      if(state.poggers<cost){alert('Need '+cost+' Poggers!');return}
+      state.poggers-=cost;
+      state.hasTicket=true;
+      state.rankIdx=Math.max(state.rankIdx,2);
+      save();updateTop();renderCareer();
+      alert('🎟️ Ticket purchased! The Main Circuit is open!');
+      setTimeout(promptWrestlerName, 300);
+    }
+
+    // ===== MATCH =====
+    let match=null, canAct=true;
+    const MAX_ENERGY = 100;
+
+    function showPracticeSelect(){
+      stopEvilMusic();
+      match=null;
+      document.getElementById('practiceSelect').style.display='block';
+      document.getElementById('matchArena').style.display='none';
+      document.getElementById('matchTitle').textContent='🏋️ Practice Ring';
+      const grid=document.getElementById('practiceGrid');
+      grid.innerHTML='';
+      PRACTICE_CREATURES.forEach(c=>{
+        const card=document.createElement('div');
+        card.className='practice-card';
+        card.innerHTML='<div class="flag">'+c.flag+'</div><h4>'+c.short+'</h4><div class="hint">'+c.name+'<br>+'+c.reward+' Poggers</div>';
+        card.onclick=()=>startPracticeMatch(c.id);
+        grid.appendChild(card);
+      });
+    }
+
+    function startPracticeMatch(id){
+      const opp=PRACTICE_CREATURES.find(o=>o.id===id);
+      if(!opp) return;
+      match={
+        opp:{...opp,boss:false},
+        isLocal:false,
+        isPractice:true,
+        pHP:60+state.stats.sta*3,
+        eHP:opp.hp,
+        pMax:60+state.stats.sta*3,
+        eMax:opp.hp,
+        energy: MAX_ENERGY + (state.gear.includes('energyband')?10:0),
+        energyMax: MAX_ENERGY + (state.gear.includes('energyband')?10:0),
+        over:false
+      };
+      beginMatchUI();
+    }
+
+    function startLocalMatch(id){
+      const opp=LOCAL_OPPS.find(o=>o.id===id);
+      if(!opp) return;
+      match={
+        opp:{...opp,boss:false},
+        isLocal:true,
+        isPractice:false,
+        pHP:55+state.stats.sta*3,
+        eHP:opp.hp,
+        pMax:55+state.stats.sta*3,
+        eMax:opp.hp,
+        energy: MAX_ENERGY + (state.gear.includes('energyband')?10:0),
+        energyMax: MAX_ENERGY + (state.gear.includes('energyband')?10:0),
+        over:false
+      };
+      beginMatchUI();
+    }
+
+    function startMainMatch(oppId,terrId){
+      const opp=MAIN_OPPS.find(o=>o.id===oppId);
+      const terr=MAIN_TERR.find(t=>t.id===terrId);
+      if(!opp||!terr) return;
+      match={
+        opp,
+        territory:terr,
+        isLocal:false,
+        isPractice:false,
+        pHP:90+state.stats.sta*5,
+        eHP:opp.hp,
+        pMax:90+state.stats.sta*5,
+        eMax:opp.hp,
+        energy: MAX_ENERGY + (state.gear.includes('energyband')?10:0),
+        energyMax: MAX_ENERGY + (state.gear.includes('energyband')?10:0),
+        over:false
+      };
+      beginMatchUI();
+    }
+
+    function beginMatchUI(){
+      canAct=false; // locked during entrance
+      document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+      document.getElementById('match').classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+      if(match.isPractice){
+        const nav=document.querySelector('[data-s="match"]');
+        if(nav) nav.classList.add('active');
+      } else {
+        const cnav=document.querySelector('[data-s="career"]');
+        if(cnav) cnav.classList.add('active');
+      }
+
+      document.getElementById('practiceSelect').style.display='none';
+      document.getElementById('matchArena').style.display='block';
+
+      const isBoss=!!match.opp.boss;
+      document.getElementById('matchTitle').textContent=(match.isPractice?'Practice: ':'')+'vs '+match.opp.name+(isBoss?(match.opp.id==='taker'?' ☠️':' 😈'):'');
+      document.getElementById('pName').textContent=getDisplayName();
+      document.getElementById('eName').textContent=match.opp.short || match.opp.name || 'Opponent';
+      const plEl=document.getElementById('matchPlayer');
+      const enEl=document.getElementById('matchEnemy');
+      // Clear leftover defeat/attack classes so sprites stay visible
+      plEl.className='fighter player';
+      enEl.className='fighter enemy';
+      plEl.style.opacity='';
+      enEl.style.opacity='';
+      plEl.innerHTML=pixPlayer() || pixWimp(lookLevel());
+      enEl.innerHTML=pixEnemy(match.opp.id) || pixLegend('piper');
+      document.getElementById('nextMatchBtn').style.display='none';
+      document.getElementById('backPracticeBtn').style.display='none';
+      document.getElementById('matchHelp').style.display='block';
+      const ring=document.getElementById('matchRing');
+      ring.classList.toggle('evil',isBoss);
+      if(isBoss) startEvilMusic();
+      else stopEvilMusic();
+
+      // Recky appears in ring sometimes (boss or 25% chance)
+      const oldRecky=ring.querySelector('.recky-in-ring');
+      if(oldRecky) oldRecky.remove();
+      if(isBoss || Math.random()<0.25){
+        const rc=document.createElement('div');
+        rc.className='recky-in-ring';
+        rc.innerHTML=pixRecky();
+        ring.appendChild(rc);
+        setTimeout(()=>{ if(rc.parentNode) rc.remove(); }, 3500);
+      }
+
+      updateEnergyUI();
+      renderMoveButtons();
+
+      // Entrance dance if robe owned
+      if(state.gear.includes('robe') && !match.isPractice){
+        const overlay=document.createElement('div');
+        overlay.className='entrance-overlay';
+        overlay.innerHTML='<div class="dancer">🕺</div><div style="margin-top:.5rem;font-size:1.1rem">'+getDisplayName()+' makes an entrance!</div>';
+        ring.appendChild(overlay);
+        updateMatchUI('Entrance!');
+        setTimeout(()=>{
+          overlay.remove();
+          canAct=true;
+          setTurn('you');
+          updateMatchUI('YOUR TURN – Manage energy & attack!');
+          renderMoveButtons();
+        }, 2200);
+      } else {
+        canAct=true;
+        setTurn('you');
+        updateMatchUI('YOUR TURN – Manage energy & attack!');
+        renderMoveButtons();
+      }
+    }
+
+    function updateEnergyUI(){
+      if(!match) return;
+      const pct=Math.max(0,(match.energy/match.energyMax)*100);
+      document.getElementById('pEN').style.width=pct+'%';
+      document.getElementById('enText').textContent=Math.max(0,Math.floor(match.energy));
+    }
+
+    function setTurn(who){
+      const b=document.getElementById('turnBanner');
+      if(who==='you'){b.className='turn-banner turn-you';b.textContent='YOUR TURN – Pick a move!';canAct=true}
+      else if(who==='them'){b.className='turn-banner turn-them';b.textContent='OPPONENT ATTACKS...';canAct=false}
+      else{b.className='turn-banner turn-over';b.textContent='MATCH OVER';canAct=false}
+    }
+
+    function updateMatchUI(msg){
+      if(!match) return;
+      document.getElementById('pHP').style.width=Math.max(0,(match.pHP/match.pMax)*100)+'%';
+      document.getElementById('eHP').style.width=Math.max(0,(match.eHP/match.eMax)*100)+'%';
+      if(msg) document.getElementById('matchLog').textContent=msg;
+    }
+
+    function renderMoveButtons(){
+      const box=document.getElementById('moveButtons');
+      box.innerHTML='';
+      if(!match) return;
+      const allPossible = [...MOVES, ...CHRISTMAS_MOVES];
+      state.moves.forEach(mid=>{
+        const m=allPossible.find(x=>x.id===mid);
+        if(!m) return;
+        const need=m.energy||0;
+        const canAfford=match.energy>=need;
+        const btn=document.createElement('button');
+        btn.className='move-btn'+(m.type==='finisher'?' finisher':'');
+        btn.innerHTML=m.icon+' '+m.name+'<span class="en-cost">⚡'+need+(m.restore?' · +'+m.restore+'⚡':'')+'</span>';
+        btn.onclick=()=>playerAttack(m,btn);
+        btn.disabled=!canAct||match.over||!canAfford;
+        box.appendChild(btn);
+      });
+      // Rest recovers energy
+      const rest=document.createElement('button');
+      rest.className='move-btn';
+      rest.style.background='linear-gradient(180deg,#27ae60,#1e8449)';
+      rest.style.boxShadow='0 3px 0 #145a32';
+      rest.innerHTML='😌 Rest<span class="en-cost">+28 ⚡</span>';
+      rest.onclick=()=>doRest();
+      rest.disabled=!canAct||match.over;
+      box.appendChild(rest);
+    }
+
+    function doRest(){
+      if(!match||match.over||!canAct) return;
+      canAct=false;
+      setTurn('them');
+      match.energy=Math.min(match.energyMax, match.energy+28);
+      updateEnergyUI();
+      updateMatchUI('You catch your breath… +28 Energy!');
+      renderMoveButtons();
+      setTimeout(enemyAttack, 900);
+    }
+
+    function randDmg(base){
+      return Math.max(3, Math.floor(base*(0.65+Math.random()*0.7)));
+    }
+
+    function showImpact(x,y,emoji){
+      const ring=document.getElementById('matchRing');
+      const imp=document.createElement('div');
+      imp.className='impact';imp.textContent=emoji||'💥';
+      imp.style.left=x;imp.style.top=y;
+      ring.appendChild(imp);
+      setTimeout(()=>imp.remove(),500);
+    }
+    function showDmg(x,y,amount){
+      const ring=document.getElementById('matchRing');
+      const pop=document.createElement('div');
+      pop.className='dmg-pop';
+      pop.textContent='-'+amount;
+      pop.style.left=x;pop.style.top=y;
+      ring.appendChild(pop);
+      setTimeout(()=>pop.remove(),800);
+    }
+    function showSnowBurst(x,y){
+      const ring=document.getElementById('matchRing');
+      const burst=document.createElement('div');
+      burst.className='snow-burst';
+      burst.textContent='❄️✨';
+      burst.style.left=x;burst.style.top=y;
+      ring.appendChild(burst);
+      setTimeout(()=>burst.remove(),600);
+    }
+
+    function playerAttack(move,btn){
+      if(!match||match.over||!canAct) return;
+      const need=move.energy||0;
+      if(match.energy<need){
+        updateMatchUI('Not enough Energy! Rest or use a cheaper move.');
+        return;
+      }
+      canAct=false;
+      if(btn){btn.classList.add('selected-move');setTimeout(()=>btn.classList.remove('selected-move'),400)}
+      setTurn('them');
+
+      match.energy-=need;
+      if(move.restore) match.energy=Math.min(match.energyMax, match.energy+move.restore);
+      updateEnergyUI();
+
+      let base=move.dmg+Math.floor(state.stats.str*0.6);
+      if(move.type==='speed') base+=Math.floor(state.stats.spd*0.4);
+      if(move.type==='tech') base+=Math.floor(state.stats.tec*0.45);
+      if(move.type==='finisher') base+=Math.floor(state.stats.cha*0.5);
+      if(match.opp.boss) base=Math.floor(base*0.88);
+      if(state.tempBoost>0) base=Math.floor(base*(1+0.12*state.tempBoost));
+      // Self-damage on dizzy headbutt
+      if(move.id==='headbutt'){
+        match.pHP=Math.max(1, match.pHP-Math.floor(randDmg(6)));
+      }
+
+      const dmg=randDmg(base);
+      const pl=document.getElementById('matchPlayer');
+      const en=document.getElementById('matchEnemy');
+      const ring=document.getElementById('matchRing');
+
+      const anim=move.anim||'slam';
+      pl.classList.add('attack-p','anim-'+anim);
+      const flash=move.type==='finisher'?'flash-red':(anim==='aerial'?'flash-gold':(anim==='spin'?'flash-purple':''));
+      if(flash) ring.classList.add(flash);
+      setTimeout(()=>{
+        pl.classList.remove('attack-p','anim-slam','anim-aerial','anim-snap','anim-spin');
+        pl.className='fighter player';
+        en.classList.add('hit');
+        ring.classList.add('shake');
+        const emoji=move.type==='finisher'?'💥':(anim==='aerial'?'🌟':'💥');
+        showImpact('58%','40%',emoji);
+        showDmg('55%','32%',dmg);
+        if(Math.random()<0.6) showSnowBurst('60%','45%');
+        setTimeout(()=>{
+          en.classList.remove('hit');
+          // keep enemy facing left unless a defeat anim is running
+          if(!match.over) en.className='fighter enemy';
+          ring.classList.remove('shake','flash-gold','flash-purple','flash-red');
+        },350);
+      },280);
+
+      match.eHP-=dmg;
+      updateMatchUI('You hit '+move.name+' for '+dmg+'!'+(match.opp.boss?' (Barnaby is tough!)':''));
+
+      if(match.eHP<=0){
+        match.eHP=0;match.over=true;
+        setTurn('over');
+        if(match.isPractice){
+          sillyCreatureDefeat();
+        } else {
+          updateMatchUI('🏆 YOU WIN vs '+match.opp.name+'!');
+          endMatch(true);
+        }
+        return;
+      }
+      setTimeout(enemyAttack,1000);
+    }
+
+    function enemyAttack(){
+      if(!match||match.over) return;
+      let base=match.opp.dmg+Math.floor(Math.random()*6);
+      if(match.opp.boss){
+        base=match.opp.dmg+Math.floor(Math.random()*10);
+        if(Math.random()<0.15) base=Math.floor(base*1.25);
+      }
+      const dmg=randDmg(base);
+      match.pHP-=dmg;
+
+      const en=document.getElementById('matchEnemy');
+      const pl=document.getElementById('matchPlayer');
+      const ring=document.getElementById('matchRing');
+      en.classList.add('attack-e');
+      setTimeout(()=>{
+        en.classList.remove('attack-e');
+        pl.classList.add('hit');
+        ring.classList.add('shake');
+        showImpact('28%','40%',match.opp.boss?'😈':'💥');
+        setTimeout(()=>{pl.classList.remove('hit');ring.classList.remove('shake')},350);
+      },280);
+
+      updateMatchUI(match.opp.short+' hits you for '+dmg+'!');
+
+      if(match.pHP<=0){
+        match.pHP=0;match.over=true;
+        setTurn('over');
+        updateMatchUI(match.opp.boss?'Barnaby crushed you… Keep training!':'You lost… Train and try again!');
+        endMatch(false);
+        return;
+      }
+      setTimeout(()=>{
+        setTurn('you');
+        updateMatchUI('YOUR TURN – Pick a move!');
+        renderMoveButtons();
+      },750);
+    }
+
+    function sillyCreatureDefeat(){
+      const en=document.getElementById('matchEnemy');
+      const ring=document.getElementById('matchRing');
+      const id=match.opp.id;
+      // pick a silly exit
+      const exits={
+        nugget:{cls:'fly-away',msg:'🐔 Nugget flew the coop!',boom:'BAWK!'},
+        robot:{cls:'explode',msg:'🤖 Robot short-circuited!',boom:'KZZT!'},
+        blob:{cls:'splat',msg:'🟢 Blob went SPLAT!',boom:'SPLORP!'},
+        sock:{cls:'fall-out',msg:'🧦 Sock slipped out of the ring!',boom:'WHOOPS!'},
+        toaster:{cls:'explode',msg:'🍞 Toaster popped!',boom:'PING!'},
+        pickle:{cls:'fall-out',msg:'🥒 Pickle rolled away!',boom:'SLIP!'},
+        cloud:{cls:'fly-away',msg:'☁️ Cloud drifted off…',boom:'POOF!'},
+        banana:{cls:'splat',msg:'🍌 Banana slipped out!',boom:'SLIP!'},
+        santa:{cls:'fly-away',msg:'🎅 Santa ho-ho-hoed off!',boom:'HO HO HO!'},
+        elf:{cls:'fall-out',msg:'🧝 Elf scurried away!',boom:'POOF!'},
+        reindeer:{cls:'fly-away',msg:'🦌 Reindeer dashed off!',boom:'DASH!'},
+        snowman:{cls:'splat',msg:'⛄ Snowman melted!',boom:'MELT!'},
+        gingerbread:{cls:'explode',msg:'🍪 Gingerbread crumbled!',boom:'CRUMBLE!'},
+        present:{cls:'explode',msg:'🎁 Present unwrapped itself!',boom:'SURPRISE!'},
+        grinch:{cls:'fall-out',msg:'💚 Grinch stole the loss!',boom:'BAH!'},
+        nutcracker:{cls:'explode',msg:'🥜 Nutcracker cracked!',boom:'CRACK!'}
+      };
+      const e=exits[id]||{cls:'explode',msg:'🏆 You win!',boom:'BOOM!'};
+      en.classList.add(e.cls);
+      const boom=document.createElement('div');
+      boom.className='boom-text';
+      boom.textContent=e.boom;
+      ring.appendChild(boom);
+      updateMatchUI(e.msg);
+      setTimeout(()=>{
+        boom.remove();
+        en.className='fighter enemy';
+        endMatch(true);
+      }, 950);
+    }
+
+    function endMatch(won){
+      stopEvilMusic();
+      document.getElementById('nextMatchBtn').style.display='inline-block';
+      document.getElementById('backPracticeBtn').style.display=match.isPractice?'inline-block':'none';
+      document.getElementById('matchHelp').style.display='none';
+      document.getElementById('matchRing').classList.remove('evil');
+      // temp boost lasts one real match
+      if(!match.isPractice && state.tempBoost>0){
+        state.tempBoost=0; save();
+      }
+      if(won){
+        if(match.isPractice){
+          const reward = match.opp.reward || 10;
+          const bonus = Math.random()<0.25 ? 5 : 0;
+          earn(reward + bonus);
+          updateMatchUI('🏆 Victory! +' + (reward + bonus) + ' Poggers!');
+          if(Math.random()<0.25) earn(5); // keep original chance if any
+        } else if(match.isLegends){
+          if(!state.legendsCleared.includes(match.territory.id)){
+            state.legendsCleared.push(match.territory.id);
+            earn(match.territory.reward);
+            if(match.opp.boss){
+              state.belts.push('Phenom');
+              earn(80);
+              setTimeout(()=>alert('☠️ You defeated The Undertaker!\nLegends Circuit complete!'),400);
+            }
+            save();
+          }
+        } else if(match.isLocal){
+          if(!state.localCleared.includes(match.opp.id)){
+            state.localCleared.push(match.opp.id);
+            earn(match.opp.reward);
+            if(state.localCleared.length===1) state.rankIdx=Math.max(state.rankIdx,1);
+            if(state.localCleared.length===LOCAL_OPPS.length){
+              state.belts.push('Local Champ');
+              earn(20);
+            }
+            save();
+          }
+        } else {
+          if(!state.mainCleared.includes(match.territory.id)){
+            state.mainCleared.push(match.territory.id);
+            earn(match.territory.reward);
+            if(match.opp.boss){
+              state.beatBarnaby=true;
+              state.belts.push('World Champ');
+              state.rankIdx=RANKS.length-1;
+              earn(100);
+              setTimeout(()=>alert('🏆 YOU DEFEATED BARNABY!\n\nLegends are now unlocked as playable characters!\nYou are a true Champion!'),400);
+            } else {
+              state.rankIdx=Math.min(state.rankIdx+1,RANKS.length-2);
+              if(state.mainCleared.length===2) state.belts.push('Regional');
+              if(state.mainCleared.length===4) state.belts.push('Intercontinental');
+            }
+            save();
+          }
+        }
+      }
+      updateTop();
+      renderMoveButtons();
+    }
+
+    function afterMatch(){
+      const wasPractice=match&&match.isPractice;
+      match=null;
+      stopEvilMusic();
+      if(wasPractice) showPracticeSelect();
+      else show('career');
+    }
+
+    // ===== SHOP =====
+    function isSeasonActive(){
+      const now = new Date();
+      // Christmas season: Dec 1 - Jan 5
+      return now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 5);
+    }
+    function renderShop(){
+      const grid=document.getElementById('shopGrid');
+      grid.innerHTML='';
+      const seasonal = isSeasonActive() ? CHRISTMAS_MOVES.filter(m=>m.seasonal) : [];
+      const permanent = CHRISTMAS_MOVES.filter(m=>m.permanent);
+      const basics = MOVES;
+      const groups = [
+        {title:'Basic Moves', items:basics},
+        {title:'Permanent Christmas Specials', items:permanent},
+        {title:'Seasonal (expires soon!)', items:seasonal}
+      ];
+      groups.forEach(g=>{
+        if(!g.items.length) return;
+        const header=document.createElement('div');
+        header.style.cssText='grid-column:1/-1;font-family:Fredoka;font-weight:700;color:#1a1a2e;margin:.4rem 0 .2rem;text-align:center';
+        header.textContent=g.title;
+        grid.appendChild(header);
+        g.items.forEach(m=>{
+          const owned=state.moves.includes(m.id);
+          const card=document.createElement('div');
+          card.className='card'+(owned?' owned':'');
+          const tag = m.permanent ? ' ⭐ PERM' : (m.seasonal ? ' 🎄 SEASON' : '');
+          card.innerHTML=(owned?'<span class="owned-tag">OWNED</span>':'')+
+            '<div class="icon">'+m.icon+'</div><h3>'+m.name+tag+'</h3><p>'+m.desc+'<br><small>Dmg ~'+m.dmg+' • Energy '+ (m.energy||0) +'</small></p>'+
+            '<div class="price">'+(owned?'✓ Learned':m.cost+' Poggers')+'</div>'+
+            (owned?'':'<button class="btn btn-purple" style="font-size:.8rem;padding:.3rem .8rem" onclick="buyMove(\''+m.id+'\')">Buy with Poggers</button>');
+          grid.appendChild(card);
+        });
+      });
+    }
+    function renderGear(){
+      const grid=document.getElementById('gearGrid');
+      grid.innerHTML='';
+      const allGear = [...GEAR, ...CHRISTMAS_GEAR];
+      allGear.forEach(g=>{
+        const owned=state.gear.includes(g.id);
+        const card=document.createElement('div');
+        card.className='card gear-card'+(owned?' owned':'');
+        card.innerHTML=(owned?'<span class="owned-tag">OWNED</span>':'')+
+          '<div class="icon">'+g.icon+'</div><h3>'+g.name+'</h3><p>'+g.desc+'</p>'+
+          '<div class="price">'+(owned?'✓ Equipped':g.cost+' Poggers')+'</div>'+
+          (owned?'':'<button class="btn btn-gold" style="font-size:.8rem;padding:.3rem .8rem" onclick="buyGear(\''+g.id+'\')">Buy</button>');
+        grid.appendChild(card);
+      });
+    }
+    function buyMove(id){
+      const m=[...MOVES, ...CHRISTMAS_MOVES].find(x=>x.id===id);
+      if(!m||state.moves.includes(id)) return;
+      if(state.poggers<m.cost){
+        document.getElementById('shopDialogue').textContent = "Rob's Bot beeps: 'Insufficient Poggers detected. Complete more matches to restock your account!'";
+        return;
+      }
+      if(!confirm('Spend '+m.cost+' Poggers to learn '+m.name+'?\n\n"Rob\'s Bot slides the move card across the counter."')) return;
+      state.poggers-=m.cost;state.moves.push(id);save();updateTop();renderShop();renderStats();
+      document.getElementById('shopDialogue').textContent = "Rob's Bot: 'Purchase confirmed! "+m.name+" has been added to your move list. Go try it in the ring!'";
+    }
+    function buyGear(id){
+      const g=[...GEAR, ...CHRISTMAS_GEAR].find(x=>x.id===id);
+      if(!g||state.gear.includes(id)) return;
+      if(state.poggers<g.cost){
+        document.getElementById('shopDialogue').textContent = "Rob's Bot: 'Price check failed. You need more Poggers for that item.'";
+        return;
+      }
+      if(!confirm('Spend '+g.cost+' Poggers for '+g.name+'?\n\n"Rob\'s Bot hands you the gear. It feels right."')) return;
+      state.poggers-=g.cost;
+      state.gear.push(id);
+      state.stats[g.stat]=Math.min(28,state.stats[g.stat]+g.bonus);
+      save();updateTop();renderGear();renderStats();
+      document.getElementById('shopDialogue').textContent = "Rob's Bot: 'Gear equipped! "+g.name+" is yours. Your "+g.stat+" stat increased.'";
+    }
+
+    function renderMyMoves(){
+      const grid=document.getElementById('myMovesGrid');
+      grid.innerHTML='';
+      const allPossible = [...MOVES, ...CHRISTMAS_MOVES];
+      state.moves.forEach(mid=>{
+        const m=allPossible.find(x=>x.id===mid);
+        if(!m) return;
+        const card=document.createElement('div');
+        card.className='card owned';
+        card.innerHTML='<div class="icon">'+m.icon+'</div><h3>'+m.name+'</h3><p>'+m.desc+'</p>';
+        grid.appendChild(card);
+      });
+      const allGear = [...GEAR, ...CHRISTMAS_GEAR];
+      state.gear.forEach(gid=>{
+        const g=allGear.find(x=>x.id===gid);
+        if(!g) return;
+        const card=document.createElement('div');
+        card.className='card owned gear-card';
+        card.innerHTML='<div class="icon">'+g.icon+'</div><h3>'+g.name+'</h3><p>'+g.desc+'</p>';
+        grid.appendChild(card);
+      });
+    }
+
+    function resetGame(){
+      if(!confirm('Reset ALL progress?\\n\\nThis clears everything. Cannot undo.')) return;
+      ['wPog','wStats','wMoves','wGear','wLocal','wMain','wLegends','wTicket','wBarnaby','wRank','wBelts','wChar','wUnlocked','wName','wBoost','wLastGift'].forEach(k=>localStorage.removeItem(k));
+      location.reload();
+    }
+
+    // INIT
+    updateTop();
+    renderStats();
+    initRecky();
+  </script>
+</body>
+</html>
