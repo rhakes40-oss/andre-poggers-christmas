@@ -2310,20 +2310,19 @@
 
     // ===== SHOP =====
     function isSeasonActive(){
-      const now = new Date();
-      // Christmas season: Dec 1 - Jan 5
-      return now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 5);
+      // Always show Christmas items for now so nothing is locked out
+      return true;
     }
     function renderShop(){
       const grid=document.getElementById('shopGrid');
       grid.innerHTML='';
-      const seasonal = isSeasonActive() ? CHRISTMAS_MOVES.filter(m=>m.seasonal) : [];
+      const seasonal = CHRISTMAS_MOVES.filter(m=>m.seasonal);
       const permanent = CHRISTMAS_MOVES.filter(m=>m.permanent);
       const basics = MOVES;
       const groups = [
         {title:'Basic Moves', items:basics},
         {title:'Permanent Christmas Specials', items:permanent},
-        {title:'Seasonal (expires soon!)', items:seasonal}
+        {title:'Seasonal Christmas Moves', items:seasonal}
       ];
       groups.forEach(g=>{
         if(!g.items.length) return;
@@ -2336,10 +2335,11 @@
           const card=document.createElement('div');
           card.className='card'+(owned?' owned':'');
           const tag = m.permanent ? ' ⭐ PERM' : (m.seasonal ? ' 🎄 SEASON' : '');
+          const canAfford = state.poggers >= m.cost;
           card.innerHTML=(owned?'<span class="owned-tag">OWNED</span>':'')+
             '<div class="icon">'+m.icon+'</div><h3>'+m.name+tag+'</h3><p>'+m.desc+'<br><small>Dmg ~'+m.dmg+' • Energy '+ (m.energy||0) +'</small></p>'+
             '<div class="price">'+(owned?'✓ Learned':m.cost+' Poggers')+'</div>'+
-            (owned?'':'<button class="btn btn-purple" style="font-size:.8rem;padding:.3rem .8rem" onclick="buyMove(\''+m.id+'\')">Buy with Poggers</button>');
+            (owned?'':'<button class="btn btn-purple" style="font-size:.8rem;padding:.3rem .8rem" '+(canAfford?'':'disabled')+' onclick="buyMove(\''+m.id+'\')">'+(canAfford?'Buy with Poggers':'Need '+m.cost+' Poggers')+'</button>');
           grid.appendChild(card);
         });
       });
@@ -2352,10 +2352,11 @@
         const owned=state.gear.includes(g.id);
         const card=document.createElement('div');
         card.className='card gear-card'+(owned?' owned':'');
+        const canAfford = state.poggers >= g.cost;
         card.innerHTML=(owned?'<span class="owned-tag">OWNED</span>':'')+
           '<div class="icon">'+g.icon+'</div><h3>'+g.name+'</h3><p>'+g.desc+'</p>'+
           '<div class="price">'+(owned?'✓ Equipped':g.cost+' Poggers')+'</div>'+
-          (owned?'':'<button class="btn btn-gold" style="font-size:.8rem;padding:.3rem .8rem" onclick="buyGear(\''+g.id+'\')">Buy</button>');
+          (owned?'':'<button class="btn btn-gold" style="font-size:.8rem;padding:.3rem .8rem" '+(canAfford?'':'disabled')+' onclick="buyGear(\''+g.id+'\')">'+(canAfford?'Buy':'Need '+g.cost+' Poggers')+'</button>');
         grid.appendChild(card);
       });
     }
@@ -2363,26 +2364,26 @@
       const m=[...MOVES, ...CHRISTMAS_MOVES].find(x=>x.id===id);
       if(!m||state.moves.includes(id)) return;
       if(state.poggers<m.cost){
-        document.getElementById('shopDialogue').textContent = "Rob's Bot beeps: 'Insufficient Poggers detected. Complete more matches to restock your account!'";
+        document.getElementById('shopDialogue').textContent = "Rob's Bot beeps: Need "+m.cost+" Poggers for "+m.name+". Go win some matches!";
         return;
       }
-      if(!confirm('Spend '+m.cost+' Poggers to learn '+m.name+'?\n\n"Rob\'s Bot slides the move card across the counter."')) return;
+      if(!confirm("Spend "+m.cost+" Poggers to learn "+m.name+"?")) return;
       state.poggers-=m.cost;state.moves.push(id);save();updateTop();renderShop();renderStats();
-      document.getElementById('shopDialogue').textContent = "Rob's Bot: 'Purchase confirmed! "+m.name+" has been added to your move list. Go try it in the ring!'";
+      document.getElementById('shopDialogue').textContent = "Rob's Bot: "+m.name+" is yours! Go use it in the ring.";
     }
     function buyGear(id){
       const g=[...GEAR, ...CHRISTMAS_GEAR].find(x=>x.id===id);
       if(!g||state.gear.includes(id)) return;
       if(state.poggers<g.cost){
-        document.getElementById('shopDialogue').textContent = "Rob's Bot: 'Price check failed. You need more Poggers for that item.'";
+        document.getElementById('shopDialogue').textContent = "Rob's Bot: Need "+g.cost+" Poggers for "+g.name+". Keep training!";
         return;
       }
-      if(!confirm('Spend '+g.cost+' Poggers for '+g.name+'?\n\n"Rob\'s Bot hands you the gear. It feels right."')) return;
+      if(!confirm("Spend "+g.cost+" Poggers for "+g.name+"?")) return;
       state.poggers-=g.cost;
       state.gear.push(id);
       state.stats[g.stat]=Math.min(28,state.stats[g.stat]+g.bonus);
       save();updateTop();renderGear();renderStats();
-      document.getElementById('shopDialogue').textContent = "Rob's Bot: 'Gear equipped! "+g.name+" is yours. Your "+g.stat+" stat increased.'";
+      document.getElementById('shopDialogue').textContent = "Rob's Bot: "+g.name+" equipped! Your "+g.stat+" went up.";
     }
 
     function renderMyMoves(){
